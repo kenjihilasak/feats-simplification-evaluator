@@ -1,0 +1,28 @@
+{
+  "language": "en",
+  "paths": {
+    "phase2b_strict": "/scratch/pjbd103/feats-simplification-evaluator/phase2b_consolidation/runs/2026-09-29_target_simple_textrepair_v1/data/en/feats_consolidated.jsonl",
+    "phase2b_wider": "/scratch/pjbd103/feats-simplification-evaluator/phase2b_consolidation/runs/2026-09-29_base_textrepair_v1/data/en/feats_consolidated.jsonl",
+    "evaluation_exclusions": "/scratch/pjbd103/feats-simplification-evaluator/phase6_degraded_corpus/runs/evaluation_originals_v3/reserved_original_membership.jsonl",
+    "output_dir": "/scratch/pjbd103/feats-simplification-evaluator/phase6_degraded_corpus/runs/training_corpus_v1/pools/en"
+  },
+  "web": {
+    "dataset": "Skylion007/openwebtext",
+    "split": "train",
+    "text_field": "text",
+    "shuffle_buffer": 10000,
+    "sample_documents": 20000
+  },
+  "seed": 20261116,
+  "length_tokens": {
+    "minimum": 6,
+    "maximum": 60
+  },
+  "near_duplicate_jaccard": 0.8,
+  "per_source_caps": {
+    "WikiAutoEN": 100000,
+    "ASSET": 15000,
+    "Wikipedia-Vikidia": 3000,
+    "openwebtext": 50000
+  }
+}
