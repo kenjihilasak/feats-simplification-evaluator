@@ -1,0 +1,8 @@
+Rewrite the sentence in clear, easy-to-read English.
+
+Keep all of its meaning and important details. Use common words and a simple sentence structure where possible. Do not add explanations or new facts.
+
+Output only the simplified sentence, with no quotation marks, label, or introduction.
+
+Sentence:
+{original}
