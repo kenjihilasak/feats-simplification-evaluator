@@ -1,7 +1,10 @@
+import io
 import json
+import urllib.error
 from pathlib import Path
 
 from phase6_degraded_corpus.src.generation.generate_llm_simplifications import (
+    call_openai,
     post_checks,
     run,
 )
@@ -36,13 +39,14 @@ def test_run_is_resumable_and_limit_selects_same_rows(tmp_path):
     )
     calls = []
 
-    def mock_api(prompt, key, model, retries):
+    def mock_api(prompt, key, model, retries, temperature):
         calls.append(prompt)
-        return "A simpler sentence.", {"input_tokens": 10, "output_tokens": 4}
+        return "A simpler sentence.", {"input_tokens": 10, "output_tokens": 4}, True
 
     arguments = dict(
         input_path=input_path, output_path=output_path, prompt_path=prompt_path,
-        provider="openai", model="mock-model", limit=3, seed=7, concurrency=2,
+        provider="openai", model="mock-model", variant="v2_test", temperature=0.7,
+        examples_path=None, limit=3, seed=7, concurrency=2,
         retries=2, api_call=mock_api, key="not-a-real-key",
     )
     first = run(**arguments)
@@ -56,3 +60,62 @@ def test_run_is_resumable_and_limit_selects_same_rows(tmp_path):
     assert len(rows) == 3
     assert {row["status"] for row in rows} == {"ok"}
     assert all(row["prompt_sha256"] == first["prompt_sha256"] for row in rows)
+    assert all(row["variant"] == "v2_test" for row in rows)
+    assert all(row["temperature"] == 0.7 for row in rows)
+    assert all(row["temperature_applied"] is True for row in rows)
+
+
+def test_examples_are_rendered_and_recorded(tmp_path):
+    input_path = tmp_path / "input.jsonl"
+    output_path = tmp_path / "variant" / "openai.jsonl"
+    prompt_path = tmp_path / "prompt.txt"
+    examples_path = tmp_path / "examples.jsonl"
+    prompt_path.write_text("Examples:\n{examples}\nSentence:\n{original}\n", encoding="utf-8")
+    _write_jsonl(input_path, [{"canonical_original_id": "id-1", "original": "Hard text."}])
+    _write_jsonl(examples_path, [{"original": "Example text.", "simple": "Easy text."}])
+    calls = []
+
+    def mock_api(prompt, key, model, retries, temperature):
+        calls.append(prompt)
+        return "Easy text.", {}, False
+
+    run(
+        input_path=input_path, output_path=output_path, prompt_path=prompt_path,
+        provider="openai", model="mock-model", variant="fewshot", temperature=0.7,
+        examples_path=examples_path, limit=1, seed=1, concurrency=1, retries=1,
+        api_call=mock_api, key="not-a-real-key",
+    )
+
+    assert calls == ["Examples:\nSentence: Example text.\nRewritten: Easy text.\nSentence:\nHard text.\n"]
+    row = json.loads(output_path.read_text(encoding="utf-8"))
+    assert row["temperature_applied"] is False
+    manifest = json.loads((output_path.parent / "manifest.json").read_text(encoding="utf-8"))
+    assert manifest["examples_sha256"]
+    assert manifest["generators"]["openai"]["rows"] == 1
+
+
+def test_openai_retries_without_unsupported_temperature(monkeypatch):
+    requests = []
+
+    def mock_urlopen(request, timeout):
+        requests.append(json.loads(request.data))
+        if len(requests) == 1:
+            raise urllib.error.HTTPError(
+                request.full_url, 400, "Bad Request", {},
+                io.BytesIO(b'{"error":{"message":"Unsupported parameter: temperature"}}'),
+            )
+        return io.BytesIO(
+            b'{"choices":[{"message":{"content":"Easy text."}}],'
+            b'"usage":{"prompt_tokens":10,"completion_tokens":3}}'
+        )
+
+    monkeypatch.setattr("urllib.request.urlopen", mock_urlopen)
+    text, usage, applied = call_openai(
+        "Simplify this.", "not-a-real-key", "mock-model", retries=1, temperature=0.7
+    )
+
+    assert text == "Easy text."
+    assert usage["completion_tokens"] == 3
+    assert requests[0]["temperature"] == 0.7
+    assert "temperature" not in requests[1]
+    assert applied is False

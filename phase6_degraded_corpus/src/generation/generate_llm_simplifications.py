@@ -56,8 +56,14 @@ def sha256_text(text: str) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
-def render_prompt(template: str, original: str) -> str:
-    return template.replace("{original}", original)
+def render_examples(rows: Iterable[dict[str, Any]]) -> str:
+    return "\n\n".join(
+        f"Sentence: {row['original']}\nRewritten: {row['simple']}" for row in rows
+    )
+
+
+def render_prompt(template: str, original: str, examples: str = "") -> str:
+    return template.replace("{examples}", examples).replace("{original}", original)
 
 
 def _retry_delay(attempt: int, error: urllib.error.HTTPError | None = None) -> float:
@@ -70,13 +76,15 @@ def _retry_delay(attempt: int, error: urllib.error.HTTPError | None = None) -> f
     return max(retry_after, min(60.0, 2.0**attempt))
 
 
-def call_gemini(prompt: str, key: str, model: str, retries: int) -> tuple[str, dict[str, Any]]:
+def call_gemini(
+    prompt: str, key: str, model: str, retries: int, temperature: float,
+) -> tuple[str, dict[str, Any], bool]:
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
     body = json.dumps(
         {
             "contents": [{"role": "user", "parts": [{"text": prompt}]}],
             "generationConfig": {
-                "temperature": 0,
+                "temperature": temperature,
                 "maxOutputTokens": 512,
                 "thinkingConfig": {"thinkingBudget": 256},
             },
@@ -92,11 +100,13 @@ def call_gemini(prompt: str, key: str, model: str, retries: int) -> tuple[str, d
         try:
             with urllib.request.urlopen(request, timeout=120) as response:
                 payload = json.load(response)
+            if not payload.get("candidates"):
+                return "", payload.get("usageMetadata", {}), True
             text = "".join(
                 part.get("text", "")
                 for part in payload["candidates"][0]["content"]["parts"]
             ).strip()
-            return text, payload.get("usageMetadata", {})
+            return text, payload.get("usageMetadata", {}), True
         except urllib.error.HTTPError as error:
             if attempt + 1 == retries or error.code not in RETRYABLE_HTTP:
                 raise RuntimeError(f"Gemini request failed with HTTP {error.code}") from error
@@ -108,32 +118,51 @@ def call_gemini(prompt: str, key: str, model: str, retries: int) -> tuple[str, d
     raise AssertionError("unreachable")
 
 
-def call_openai(prompt: str, key: str, model: str, retries: int) -> tuple[str, dict[str, Any]]:
-    body = json.dumps(
-        {
-            "model": model,
-            "messages": [{"role": "user", "content": prompt}],
-            "reasoning_effort": "low",
-            "max_completion_tokens": 1000,
-        }
-    ).encode()
-    request = urllib.request.Request(
+def _openai_request(prompt: str, key: str, model: str, temperature: float | None) -> urllib.request.Request:
+    parameters: dict[str, Any] = {
+        "model": model,
+        "messages": [{"role": "user", "content": prompt}],
+        "reasoning_effort": "low",
+        "max_completion_tokens": 1000,
+    }
+    if temperature is not None:
+        parameters["temperature"] = temperature
+    return urllib.request.Request(
         "https://api.openai.com/v1/chat/completions",
-        data=body,
+        data=json.dumps(parameters).encode(),
         headers={"Content-Type": "application/json", "Authorization": f"Bearer {key}"},
         method="POST",
     )
-    for attempt in range(retries):
+
+
+def call_openai(
+    prompt: str, key: str, model: str, retries: int, temperature: float,
+) -> tuple[str, dict[str, Any], bool]:
+    request = _openai_request(prompt, key, model, temperature)
+    temperature_applied = True
+    attempt = 0
+    while attempt < retries:
         try:
             with urllib.request.urlopen(request, timeout=120) as response:
                 payload = json.load(response)
-            return payload["choices"][0]["message"]["content"].strip(), payload.get("usage", {})
+            return (
+                payload["choices"][0]["message"]["content"].strip(),
+                payload.get("usage", {}),
+                temperature_applied,
+            )
         except urllib.error.HTTPError as error:
-            if attempt + 1 == retries or error.code not in RETRYABLE_HTTP:
+            detail = error.read().decode("utf-8", errors="replace")
+            if error.code == 400 and temperature_applied and "temperature" in detail.casefold():
+                request = _openai_request(prompt, key, model, None)
+                temperature_applied = False
+                continue
+            attempt += 1
+            if attempt == retries or error.code not in RETRYABLE_HTTP:
                 raise RuntimeError(f"OpenAI request failed with HTTP {error.code}") from error
             time.sleep(_retry_delay(attempt, error))
         except (urllib.error.URLError, KeyError, TypeError, json.JSONDecodeError) as error:
-            if attempt + 1 == retries:
+            attempt += 1
+            if attempt == retries:
                 raise RuntimeError(f"OpenAI request failed: {type(error).__name__}") from error
             time.sleep(_retry_delay(attempt))
     raise AssertionError("unreachable")
@@ -200,22 +229,29 @@ def status_for(flags: list[str]) -> str:
     return "ok" if not flags else "flagged:" + ",".join(flags)
 
 
-ApiCall = Callable[[str, str, str, int], tuple[str, dict[str, Any]]]
+ApiCall = Callable[
+    [str, str, str, int, float], tuple[str, dict[str, Any], bool]
+]
 
 
 def generate_row(
     item: dict[str, Any], provider: str, model: str, prompt_template: str,
-    prompt_sha256: str, key: str, retries: int, api_call: ApiCall,
+    prompt_sha256: str, examples: str, variant: str, temperature: float,
+    key: str, retries: int, api_call: ApiCall,
 ) -> dict[str, Any]:
-    simplification, usage = api_call(
-        render_prompt(prompt_template, item["original"]), key, model, retries
+    simplification, usage, temperature_applied = api_call(
+        render_prompt(prompt_template, item["original"], examples),
+        key, model, retries, temperature,
     )
     flags = post_checks(item["original"], simplification)
     return {
         "canonical_original_id": item["canonical_original_id"],
         "generator": provider,
         "model": model,
+        "variant": variant,
         "prompt_sha256": prompt_sha256,
+        "temperature": temperature,
+        "temperature_applied": temperature_applied,
         "simplification": simplification,
         "usage": usage,
         "status": status_for(flags),
@@ -231,11 +267,20 @@ def select_rows(rows: list[dict[str, Any]], limit: int | None, seed: int) -> lis
 
 def run(
     *, input_path: Path, output_path: Path, prompt_path: Path, provider: str,
-    model: str, limit: int | None, seed: int, concurrency: int, retries: int,
+    model: str, variant: str, temperature: float, examples_path: Path | None,
+    limit: int | None, seed: int, concurrency: int, retries: int,
     api_call: ApiCall | None = None, key: str | None = None,
 ) -> dict[str, Any]:
     prompt_template = prompt_path.read_text(encoding="utf-8")
     prompt_digest = sha256_text(prompt_template)
+    examples = ""
+    examples_digest = None
+    if examples_path is not None:
+        examples_text = examples_path.read_text(encoding="utf-8")
+        examples_digest = sha256_text(examples_text)
+        examples = render_examples(json.loads(line) for line in examples_text.splitlines() if line.strip())
+    if "{examples}" in prompt_template and not examples:
+        raise ValueError("The prompt requires --examples")
     selected = select_rows(list(read_jsonl(input_path)), limit, seed)
     existing_ids = set()
     if output_path.exists():
@@ -251,7 +296,7 @@ def run(
             futures = {
                 executor.submit(
                     generate_row, item, provider, model, prompt_template, prompt_digest,
-                    key, retries, api_call,
+                    examples, variant, temperature, key, retries, api_call,
                 ): item["canonical_original_id"]
                 for item in pending
             }
@@ -261,13 +306,39 @@ def run(
                 handle.flush()
                 completed += 1
                 print(f"{completed}/{len(pending)} {row['canonical_original_id']}", flush=True)
-    return {
+    summary = {
         "generated": completed,
         "already_present": len(selected) - len(pending),
         "selected": len(selected),
         "prompt_sha256": prompt_digest,
+        "examples_sha256": examples_digest,
+        "variant": variant,
+        "temperature": temperature,
         "output": str(output_path),
     }
+    manifest_path = output_path.parent / "manifest.json"
+    manifest: dict[str, Any] = {}
+    if manifest_path.exists():
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    manifest.update(
+        {
+            "variant": variant,
+            "prompt": str(prompt_path),
+            "prompt_sha256": prompt_digest,
+            "examples": str(examples_path) if examples_path else None,
+            "examples_sha256": examples_digest,
+            "temperature": temperature,
+            "seed": seed,
+            "limit": limit,
+        }
+    )
+    manifest.setdefault("generators", {})[provider] = {
+        "model": model,
+        "output": str(output_path),
+        "rows": len(existing_ids) + completed,
+    }
+    manifest_path.write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    return summary
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -275,6 +346,9 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--input", type=Path, default=DEFAULT_INPUT)
     parser.add_argument("--output", type=Path)
     parser.add_argument("--prompt", type=Path, default=DEFAULT_PROMPT)
+    parser.add_argument("--variant", default="v1")
+    parser.add_argument("--temperature", type=float, default=0.0)
+    parser.add_argument("--examples", type=Path)
     parser.add_argument("--generator", choices=("gemini", "openai"), required=True)
     parser.add_argument("--model")
     parser.add_argument("--limit", type=int)
@@ -287,10 +361,13 @@ def main(argv: list[str] | None = None) -> None:
     if args.concurrency < 1 or args.retries < 1:
         parser.error("--concurrency and --retries must be positive")
     model = args.model or DEFAULT_MODELS[args.generator]
-    output = args.output or DEFAULT_OUTPUT_DIR / f"{args.generator}.jsonl"
+    output_dir = DEFAULT_OUTPUT_DIR if args.variant == "v1" else DEFAULT_OUTPUT_DIR / args.variant
+    output = args.output or output_dir / f"{args.generator}.jsonl"
     summary = run(
         input_path=args.input, output_path=output, prompt_path=args.prompt,
-        provider=args.generator, model=model, limit=args.limit, seed=args.seed,
+        provider=args.generator, model=model, variant=args.variant,
+        temperature=args.temperature, examples_path=args.examples,
+        limit=args.limit, seed=args.seed,
         concurrency=args.concurrency, retries=args.retries,
     )
     print(json.dumps(summary, sort_keys=True))
