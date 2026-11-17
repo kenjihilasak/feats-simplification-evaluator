@@ -11,7 +11,15 @@
     "split": "train",
     "text_field": "text",
     "shuffle_buffer": 10000,
-    "sample_documents": 20000
+    "sample_documents": 20000,
+    "boilerplate_patterns": [
+      "\\b(?:image|photo)\\s+(?:copyright|caption|credit)\\b|(?:^|\\s)photo\\s*:|\\bgetty images\\b",
+      "\\b(?:make a donation|donate|subscribe|share (?:this|on)|follow (?:us|on)|sign up|click (?:here|to)|read more)\\b",
+      "\\b(?:cookie (?:notice|policy|settings)|we use cookies|accept (?:all )?cookies|privacy (?:notice|policy)|copyright notice|copyright (?:© )?\\d{4}|all rights reserved)\\b|©\\s*\\d{4}",
+      "\\badvertisement\\b",
+      "^\\s*by\\s+(?:[A-Z][A-Za-z’'-]+\\s+){1,5}(?:\\|\\s*)?(?:[A-Z][a-z]{2,8}\\s+\\d{1,2},?\\s+\\d{4}|\\d{1,2}\\s+[A-Z][a-z]{2,8}\\s+\\d{4}|\\d{1,2}[/-]\\d{1,2}[/-]\\d{2,4})",
+      "(?<![A-Za-z0-9_])@[A-Za-z0-9_]+|(?<![A-Za-z0-9_])#[A-Za-z][A-Za-z0-9_]*"
+    ]
   },
   "seed": 20261116,
   "length_tokens": {

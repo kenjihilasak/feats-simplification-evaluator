@@ -1,4 +1,5 @@
 import json
+import re
 from pathlib import Path
 
 from phase6_degraded_corpus.src.sources.build_source_pool import (
@@ -6,6 +7,8 @@ from phase6_degraded_corpus.src.sources.build_source_pool import (
     phase2b_row,
     sentence_is_usable,
     strong_key,
+    stream_web_rows,
+    web_sentence_rule,
 )
 
 
@@ -38,6 +41,65 @@ def test_web_sentence_length_and_quality_filter():
     assert not sentence_is_usable("Read this useful sentence at https://example.org today please.", 6, 60)
     assert not sentence_is_usable("const result = function(value) { return value; }", 6, 60)
     assert not sentence_is_usable("1234 !!! 5678 ??? letters only", 6, 60)
+
+
+def test_web_boilerplate_patterns_cover_required_furniture():
+    patterns = [re.compile(pattern, re.IGNORECASE) for pattern in (
+        r"\b(?:image|photo)\s+(?:copyright|caption|credit)\b|\bgetty images\b",
+        r"\b(?:make a donation|subscribe|share this|follow us|sign up|click here|read more)\b",
+        r"\b(?:cookie policy|we use cookies|privacy policy|copyright notice|copyright \d{4}|all rights reserved)\b",
+        r"\badvertisement\b", r"^by [^|]+(?:\| )?\w+ \d{1,2}, \d{4}",
+        r"(?<![A-Za-z0-9_])@[A-Za-z0-9_]+|(?<![A-Za-z0-9_])#[A-Za-z][A-Za-z0-9_]*",
+    )]
+    examples = [
+        "Image copyright Family handout.",
+        "Make a donation and help pay for our journalism.",
+        "Please review our cookie policy.",
+        "We use cookies to improve your experience.",
+        "Copyright 2020 Example Media Corporation.",
+        "Advertisement.",
+        "By Jane Smith | March 4, 2020.",
+        "By Jane Smith March 4, 2020 -- This is an article.",
+        "Follow updates from @reporter today.",
+        "Follow updates from (@reporter) today.",
+        "This is trending under #BreakingNews today.",
+    ]
+    assert all(web_sentence_rule(example, patterns) == "boilerplate_pattern" for example in examples)
+
+
+def test_web_sentence_requires_lowercase_after_first_token():
+    assert web_sentence_rule("BREAKING NEWS FROM CENTRAL LONDON.", []) == "no_lowercase_after_first_token"
+    assert web_sentence_rule("NASA launched a new satellite today.", []) is None
+    assert web_sentence_rule("2020 people gathered in the central square.", []) is None
+
+
+def test_web_sentence_requires_finite_ending():
+    assert web_sentence_rule("This otherwise normal sentence has no final punctuation", []) == "non_finite_ending"
+    for ending in (".", "!", "?", '"', "”", "’", ")"):
+        assert web_sentence_rule(f"This sentence has an accepted ending{ending}", []) is None
+
+
+def test_web_sentence_repeated_in_three_documents_is_dropped(monkeypatch):
+    repeated = "This repeated sentence appears in several sampled documents."
+    documents = [{"text": repeated}, {"text": repeated}, {"text": repeated}]
+
+    class Dataset(list):
+        def shuffle(self, **kwargs):
+            return self
+
+    monkeypatch.setitem(__import__("sys").modules, "datasets", type("Datasets", (), {
+        "load_dataset": staticmethod(lambda *args, **kwargs: Dataset(documents))
+    }))
+    monkeypatch.setitem(__import__("sys").modules, "nltk", type("Nltk", (), {
+        "sent_tokenize": staticmethod(lambda text: [text])
+    }))
+    counts = {}
+    rows = list(stream_web_rows(
+        {"dataset": "test", "split": "train", "text_field": "text"},
+        3, 17, 6, 60, counts,
+    ))
+    assert rows == []
+    assert counts["excluded_web_repeated_across_documents"] == 3
 
 
 def test_dedup_keeps_strict_row_first(tmp_path: Path, monkeypatch):

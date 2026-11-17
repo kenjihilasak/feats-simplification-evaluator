@@ -16,7 +16,7 @@ import re
 import unicodedata
 from collections import Counter, defaultdict
 from pathlib import Path
-from typing import Iterable, Iterator, Mapping
+from typing import Iterable, Iterator, Mapping, MutableMapping
 
 from phase6_degraded_corpus.src.selection.freeze_evaluation_originals import strong_key
 
@@ -28,6 +28,8 @@ CODE_RE = re.compile(
     r"[{};]\s*$|==|=>)",
     re.IGNORECASE,
 )
+WORD_WITH_CASE_RE = re.compile(r"[^\W\d_]+", re.UNICODE)
+FINITE_END_RE = re.compile(r'[.!?"”’)]$')
 WIKIPEDIA_CORPORA = {"WikiAutoEN", "Wikipedia-Vikidia"}
 
 
@@ -136,6 +138,26 @@ def sentence_is_usable(text: str, minimum_tokens: int, maximum_tokens: int) -> b
     return alphabetic_ratio >= 0.7
 
 
+def web_sentence_rule(text: str, boilerplate_patterns: Iterable[re.Pattern[str]]) -> str | None:
+    """Return the first web-specific exclusion rule matched by ``text``."""
+    if any(pattern.search(text) for pattern in boilerplate_patterns):
+        return "boilerplate_pattern"
+    parts = text.split(maxsplit=1)
+    words_after_first_token = WORD_WITH_CASE_RE.findall(parts[1]) if len(parts) == 2 else []
+    if not any(any(character.islower() for character in word) for word in words_after_first_token):
+        return "no_lowercase_after_first_token"
+    if not FINITE_END_RE.search(text):
+        return "non_finite_ending"
+    return None
+
+
+def compile_boilerplate_patterns(patterns: Iterable[object]) -> list[re.Pattern[str]]:
+    try:
+        return [re.compile(str(pattern), re.IGNORECASE) for pattern in patterns]
+    except re.error as exc:
+        raise ValueError(f"Invalid web boilerplate regex: {exc}") from exc
+
+
 def corpus_names(row: Mapping[str, object]) -> list[str]:
     corpora = row.get("corpora") or []
     return [str(item["corpus"]) for item in corpora if isinstance(item, Mapping) and item.get("corpus")]
@@ -203,7 +225,8 @@ def web_row(sentence: str, dataset_name: str, split: str, document_index: int,
 
 
 def stream_web_rows(web_config: Mapping[str, object], web_docs: int, seed: int,
-                    minimum_tokens: int, maximum_tokens: int) -> Iterator[dict]:
+                    minimum_tokens: int, maximum_tokens: int,
+                    filter_counts: MutableMapping[str, int] | None = None) -> Iterator[dict]:
     try:
         from datasets import load_dataset
     except ImportError as exc:
@@ -220,6 +243,9 @@ def stream_web_rows(web_config: Mapping[str, object], web_docs: int, seed: int,
     shuffle_buffer = int(web_config.get("shuffle_buffer", 10000))
     if shuffle_buffer > 1:
         dataset = dataset.shuffle(seed=seed, buffer_size=shuffle_buffer)
+    patterns = compile_boilerplate_patterns(web_config.get("boilerplate_patterns", []))
+    candidates: list[tuple[str, int, int]] = []
+    sentence_documents: dict[str, set[int]] = defaultdict(set)
     for document_index, document in enumerate(dataset):
         if document_index >= web_docs:
             break
@@ -228,8 +254,24 @@ def stream_web_rows(web_config: Mapping[str, object], web_docs: int, seed: int,
             continue
         for sentence_index, sentence in enumerate(sent_tokenize(text)):
             sentence = " ".join(sentence.split())
-            if sentence_is_usable(sentence, minimum_tokens, maximum_tokens):
-                yield web_row(sentence, dataset_name, split, document_index, sentence_index)
+            if not sentence_is_usable(sentence, minimum_tokens, maximum_tokens):
+                if filter_counts is not None:
+                    key = "excluded_web_basic_quality"
+                    filter_counts[key] = filter_counts.get(key, 0) + 1
+                continue
+            candidates.append((sentence, document_index, sentence_index))
+            sentence_documents[strong_key(sentence)].add(document_index)
+
+    for sentence, document_index, sentence_index in candidates:
+        rule = web_sentence_rule(sentence, patterns)
+        if rule is None and len(sentence_documents[strong_key(sentence)]) >= 3:
+            rule = "repeated_across_documents"
+        if rule:
+            if filter_counts is not None:
+                key = f"excluded_web_{rule}"
+                filter_counts[key] = filter_counts.get(key, 0) + 1
+            continue
+        yield web_row(sentence, dataset_name, split, document_index, sentence_index)
 
 
 def resolve_path(value: str, config_path: Path) -> Path:
@@ -291,7 +333,9 @@ def build_pool(config: Mapping[str, object], config_path: Path, web_docs_overrid
         for tier, path in (("strict", strict_path), ("wider", wider_path)):
             for raw_row in read_jsonl(path):
                 consider(phase2b_row(raw_row, tier, path), output_handle)
-        for row in stream_web_rows(config["web"], web_docs, seed, minimum_tokens, maximum_tokens):
+        for row in stream_web_rows(
+            config["web"], web_docs, seed, minimum_tokens, maximum_tokens, counts
+        ):
             consider(row, output_handle)
 
     manifest = {

@@ -1,8 +1,9 @@
 # `training_corpus_v1` English source pool
 
-The source pool contains 153,822 distinct originals after evaluation exclusion,
-cross-source deduplication, and per-source caps. The default run sampled 20,000
-OpenWebText documents with seed `20261116` and retained 50,000 web sentences.
+The rebuilt source pool contains 153,822 distinct originals after evaluation
+exclusion, cross-source deduplication, web cleanup, and per-source caps. The
+default run sampled 20,000 OpenWebText documents with seed `20261116` and
+retained 50,000 web sentences.
 
 | Source | Human pair | Original only | Total |
 |---|---:|---:|---:|
@@ -13,10 +14,20 @@ OpenWebText documents with seed `20261116` and retained 50,000 web sentences.
 | **Total** | **59,929** | **93,893** | **153,822** |
 
 The exclusion gate rejected 19,055 candidate occurrences by exact strong-key
-match and 409 by word-Jaccard similarity of at least 0.8. A further 18,630
+match and 409 by word-Jaccard similarity of at least 0.8. A further 18,572
 candidate occurrences duplicated an already retained original. Source caps
-rejected 897,251 candidate occurrences, mostly web sentences encountered after
+rejected 884,177 candidate occurrences, mostly web sentences encountered after
 the 50,000-row cap and wider WikiAutoEN originals after its 100,000-row cap.
+
+Web cleanup rejected sentences before those pool-level gates as follows:
+
+| Rule | Rejected occurrences |
+|---|---:|
+| Basic length/URL/code/alphabetic quality | 97,144 |
+| Configured boilerplate regex | 8,345 |
+| No lowercase word after the first token | 334 |
+| No finite-looking final punctuation | 3,242 |
+| Same normalized sentence in at least three documents | 1,211 |
 
 ## Seeded examples
 
@@ -64,13 +75,47 @@ sampling and seed `20261116`. The bracketed value is the row level.
 
 ### OpenWebText
 
-1. `[original_only]` Close view of impact crater that may have formed in ice-rich ground, as seen by HiRISE under HiWish program.
-2. `[original_only]` Reports of actual tear gas fired to disperse block, which then re-formed and was kettled, hundreds reported trapped.
-3. `[original_only]` Your Xbox will do the leg work of running the games, then send the video and audio to your computer where you can play them.
-4. `[original_only]` This did not bode well for the night.
-5. `[original_only]` "I think doing it this way puts a bad spin on the law," said Ms. Pennepacker, who has a Title IX high school consulting business and was hired by the Pittsburgh district in 2008 to conduct a voluntary audit of its high schools.
-6. `[original_only]` Last year, the courts handed down at least eight decisions citing prosecutors’ improper closing arguments as grounds for reversal.
-7. `[original_only]` [193] The UK has reverted to a STOVL aircraft carrier equipped with F-35B fighters.
-8. `[original_only]` All three episodes, set in near and distant futures, are about how we integrate new technologies into the most intimate parts of our lives, often with hideous results.
-9. `[original_only]` It's not simply a matter of changing schools, since ever-vigilant principal Mr. Belding remained on board.
-10. `[original_only]` [146] Geography and climate Topographic map of Romania With an area of 238,397 square kilometres (92,046 sq mi), Romania is the largest country in Southeastern Europe and the twelfth-largest in Europe.
+1. `[original_only]` It might seem like something of a childish subject, but there are some interesting chemical compounds present in the materials we expel from our bodies.
+2. `[original_only]` He turned on Morning Joe just in time to hear Mika Brzezinski speculate that his career as attorney general may be over.
+3. `[original_only]` We took turns watching over Mom.
+4. `[original_only]` (Belinda has said that her account was hacked.)
+5. `[original_only]` Norval ‘Sandy’ Jones, according to the North American Academy of Piping website, began piping at the age of eight under George Mars of Victoria, British Columbia, Canada.
+6. `[original_only]` The talk of him taking over as attorney general, the person responsible for the protection of civil rights, has subsided in recent days.
+7. `[original_only]` Provide free software for managing sales tax compliance, and hold retailers harmless for any errors that result from relying on state-provided systems and data.
+8. `[original_only]` Much as I hate to break bad news, the Republican Civil War is already well underway.
+9. `[original_only]` Yes, it's ridiculous, but it's also terrifying.
+10. `[original_only]` The story concerns a middle-aged, moderately successful TV actress who is making an appearance on David Letterman’s talk show.
+11. `[original_only]` "As for the Fowler family, they didn't seem too happy about Friday's outcome.
+12. `[original_only]` No information about the circumstances of the shooting was immediately available.
+13. `[original_only]` “Obviously we wanted more (business), but the competition is giving it away for free,” Bean told the Times.
+14. `[original_only]` They were done by people who were trained to do them, but couldn't read them.
+15. `[original_only]` Indeed, these economic historians have been able to specify clearly some of the technical and economic roots of long-term falling yields through their researches into the problems of maintaining soil fertility in the face of a shortage of animals and fertilizer, especially under conditions of backward agricultural organization and technique and low levels of investment.
+16. `[original_only]` Read our full review on the 2017 Toyota Sequoia.
+17. `[original_only]` “Progress” and the advancement of U.S. interests are equally undesirable because they impede al-Qaida’s sacred goal of resurrecting the 1,000-year caliphate.
+18. `[original_only]` Additionally, the output is very qualitative, with humans giving an opinion about what’s happening.
+19. `[original_only]` The company has been the target of a heavy and sustained denial-of-service (DoS) attack that began on Christmas Day.
+20. `[original_only]` Do they crackle when you cut the cap, does the wrapper flake when you handle them?
+
+## Milestone sample
+
+The seeded milestone contains 30,000 originals: 15,000 from the Wikipedia half
+and 15,000 from OpenWebText. It includes every available ASSET and
+Wikipedia-Vikidia row. The Wikipedia half has 10,500 human pairs (70%) and
+4,500 original-only rows. Each half contributes 5,000 rows from each of its
+length-rank terciles. The split is a stable hash of `canonical_original_id`;
+tests remain external and are not represented here.
+
+| Source | Level | Train | Dev | Total |
+|---|---|---:|---:|---:|
+| ASSET | Human pair | 174 | 20 | 194 |
+| ASSET | Original only | 1,216 | 129 | 1,345 |
+| WikiAutoEN | Human pair | 9,324 | 982 | 10,306 |
+| WikiAutoEN | Original only | 781 | 91 | 872 |
+| Wikipedia-Vikidia | Original only | 2,053 | 230 | 2,283 |
+| OpenWebText | Original only | 13,482 | 1,518 | 15,000 |
+| **Total** |  | **27,030** | **2,970** | **30,000** |
+
+| Half | Minimum tokens | Mean tokens | Median tokens | Maximum tokens |
+|---|---:|---:|---:|---:|
+| Wikipedia | 1 | 22.995 | 21 | 132 |
+| Web | 6 | 21.724 | 20 | 60 |
