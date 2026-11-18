@@ -76,6 +76,10 @@ def _retry_delay(attempt: int, error: urllib.error.HTTPError | None = None) -> f
     return max(retry_after, min(60.0, 2.0**attempt))
 
 
+THINKING_BUDGET = 256
+REASONING_EFFORT = "low"
+
+
 def call_gemini(
     prompt: str, key: str, model: str, retries: int, temperature: float,
 ) -> tuple[str, dict[str, Any], bool]:
@@ -86,7 +90,7 @@ def call_gemini(
             "generationConfig": {
                 "temperature": temperature,
                 "maxOutputTokens": 512,
-                "thinkingConfig": {"thinkingBudget": 256},
+                **({"thinkingConfig": {"thinkingBudget": THINKING_BUDGET}} if THINKING_BUDGET >= 0 else {}),
             },
         }
     ).encode()
@@ -122,7 +126,7 @@ def _openai_request(prompt: str, key: str, model: str, temperature: float | None
     parameters: dict[str, Any] = {
         "model": model,
         "messages": [{"role": "user", "content": prompt}],
-        "reasoning_effort": "low",
+        "reasoning_effort": REASONING_EFFORT,
         "max_completion_tokens": 1000,
     }
     if temperature is not None:
@@ -355,7 +359,11 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--seed", type=int, default=20261116)
     parser.add_argument("--concurrency", type=int, default=4)
     parser.add_argument("--retries", type=int, default=10)
+    parser.add_argument("--thinking-budget", type=int, default=256, help="Gemini thinking budget (0 = off, -1 = omit the field, for models without thinking)")
+    parser.add_argument("--reasoning-effort", default="low", help="OpenAI reasoning effort (none allows temperature)")
     args = parser.parse_args(argv)
+    global THINKING_BUDGET, REASONING_EFFORT
+    THINKING_BUDGET, REASONING_EFFORT = args.thinking_budget, args.reasoning_effort
     if args.limit is not None and args.limit < 0:
         parser.error("--limit must be non-negative")
     if args.concurrency < 1 or args.retries < 1:
