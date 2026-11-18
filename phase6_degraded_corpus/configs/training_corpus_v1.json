@@ -27,6 +27,16 @@
     "maximum": 60
   },
   "near_duplicate_jaccard": 0.8,
+  "positive_filter": {
+    "nli_model": "MoritzLaurer/DeBERTa-v3-large-mnli-fever-anli-ling-wanli",
+    "nli_revision": "b3546ea6b0346eb6f8d5d68b13c7dc6d0376b3d7",
+    "forward_entailment_threshold": 0.5,
+    "checker_batch_size": 64
+  },
+  "degradation_smoke": {
+    "seed": 20261118,
+    "originals": 200
+  },
   "per_source_caps": {
     "WikiAutoEN": 100000,
     "ASSET": 15000,
