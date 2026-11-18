@@ -15,3 +15,10 @@
 ## Evidence
 
 Pending the blinded `fose_en_v1` human audit.
+
+## Training-corpus tolerant alignment
+
+The training-corpus adapter has an opt-in `--tolerant-alignment` mode. It aligns an Original sentence to the
+best one-to-three-sentence window in the positive before looking for balanced Original-only content spans. This
+handles positives that split a sentence or make unrelated local edits. The Phase 6 word-alignment path remains
+the default, and tolerant outputs use the same acceptability and NLI checks above.

@@ -58,8 +58,8 @@ def generate(rows: list[dict], cfg: dict) -> list[dict]:
     return out
 
 
-def score(rows: list[dict], cfg: dict, device: str) -> list[dict]:
-    ck = Checkers(cfg, device)
+def score(rows: list[dict], cfg: dict, device: str, checker: Checkers | None = None) -> list[dict]:
+    ck = checker or Checkers(cfg, device)
     lang = cfg.get("language", "en")
     nlp = ck.nlp
     valid_rows = [r for r in rows if r.get("degraded_simplification")]

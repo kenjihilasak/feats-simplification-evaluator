@@ -15,3 +15,9 @@
 ## Evidence
 
 Pending the blinded `fose_en_v1` human audit.
+
+## Training-corpus tolerant alignment
+
+The opt-in training-corpus mode also searches locally aligned sentence windows for positive-only spans with an
+explicit definition or gloss cue. It removes only the detected span; acceptability, clean-to-degraded NLI, span
+absence, and length checks are unchanged. The selected Phase 6 word alignment remains the default.

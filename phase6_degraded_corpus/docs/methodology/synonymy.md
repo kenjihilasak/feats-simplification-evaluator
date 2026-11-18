@@ -17,3 +17,10 @@
 ## Evidence
 
 Pending the blinded `fose_en_v1` human audit.
+
+## Training-corpus tolerant alignment
+
+The opt-in training-corpus mode aligns local sentence windows, then matches a rarer Original content word to a
+simpler positive word by lemma difference, part of speech, relative position, and the same 0.5 Zipf gap. This is
+only an eligibility expansion: bidirectional NLI, acceptability, and all lexical checks remain unchanged. The
+selected Phase 6 word alignment remains the default.
