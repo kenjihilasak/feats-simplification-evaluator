@@ -106,14 +106,19 @@ def load_baselines(paths: list[Path]) -> dict[str, dict[str, float]]:
 
 
 def evaluate(run_root: Path, cache_dir: Path, simpeval_csv: Path, s1: list[dict], baseline_paths: list[Path],
-             reps: int, seed: int) -> dict:
+             reps: int, seed: int, runs_glob: str = "smoke/*/seed_17/run.json",
+             output_name: str = "evaluation") -> dict:
     import torch
     simpeval_base = load_simpeval_2022(simpeval_csv)
     baselines = load_baselines(baseline_paths)
-    output = {"schema": "feats-pipeline-v1-evaluation-v1", "smoke_warning": "plumbing only; numbers are not substantive",
+    output = {"schema": "feats-pipeline-v1-evaluation-v1", "runs_glob": runs_glob,
               "s1_cases": len(s1), "simpeval_items": len(simpeval_base), "models": {}}
-    for run_json in sorted((run_root / "smoke").glob("*/seed_17/run.json")):
-        model_key = run_json.parents[1].name
+    if runs_glob.startswith("smoke/"):
+        output["smoke_warning"] = "plumbing only; numbers are not substantive"
+    for run_json in sorted(run_root.glob(runs_glob)):
+        # e.g. "10k/e5/seed_17" for train/10k/e5/seed_17/run.json; the model name for smoke runs.
+        rel = run_json.parent.relative_to(run_root).parts
+        model_key = "/".join(rel[1:]) if rel[0] == "train" else run_json.parents[1].name
         parts = load_checkpoint(run_json.parent / "checkpoint", cache_dir)
         scored_s1 = json.loads(json.dumps(s1))
         flat = [{"axis": case["axis"], "original": case["original"], "candidate": text}
@@ -144,11 +149,11 @@ def evaluate(run_root: Path, cache_dir: Path, simpeval_csv: Path, s1: list[dict]
         model_out = {"run": json.loads(run_json.read_text()), "s1": s1_metrics, "simpeval": metrics,
                      "baseline_fields": baseline_fields}
         output["models"][model_key] = model_out
-        write_jsonl(run_root / f"evaluation/{model_key}/s1_scored.jsonl", scored_s1)
-        write_jsonl(run_root / f"evaluation/{model_key}/simpeval_scored.jsonl", simpeval)
+        write_jsonl(run_root / output_name / model_key / "s1_scored.jsonl", scored_s1)
+        write_jsonl(run_root / output_name / model_key / "simpeval_scored.jsonl", simpeval)
         del parts
         torch.cuda.empty_cache()
-    atomic_json(run_root / "evaluation/results.json", output)
+    atomic_json(run_root / output_name / "results.json", output)
     return output
 
 
@@ -162,9 +167,13 @@ def main() -> None:
     parser.add_argument("--baseline", action="append", default=[], type=Path)
     parser.add_argument("--bootstrap-reps", type=int, default=1000)
     parser.add_argument("--seed", type=int, default=20261119)
+    parser.add_argument("--runs-glob", default="smoke/*/seed_17/run.json",
+                        help="run.json files to evaluate, relative to --run-root (e.g. 'train/*/*/seed_*/run.json')")
+    parser.add_argument("--output-name", default="evaluation", help="results folder under --run-root")
     args = parser.parse_args()
     s1 = load_s1([(pair[0], pair[1]) for pair in args.s1], args.s1_export)
-    result = evaluate(args.run_root, args.cache_dir, args.simpeval_csv, s1, args.baseline, args.bootstrap_reps, args.seed)
+    result = evaluate(args.run_root, args.cache_dir, args.simpeval_csv, s1, args.baseline, args.bootstrap_reps, args.seed,
+                      args.runs_glob, args.output_name)
     print(json.dumps({"models": sorted(result["models"]), "s1_cases": len(s1), "simpeval_items": result["simpeval_items"]}, indent=2))
 
 
