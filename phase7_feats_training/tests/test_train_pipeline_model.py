@@ -5,7 +5,7 @@ from pathlib import Path
 SRC = Path(__file__).resolve().parents[1] / "src"
 sys.path.insert(0, str(SRC))
 
-from train_pipeline_model import prompt, smoke_selection, validation_metrics
+from train_pipeline_model import cap_groups_per_axis, prompt, smoke_selection, validation_metrics
 
 
 class PipelineTrainingTests(unittest.TestCase):
@@ -30,6 +30,12 @@ class PipelineTrainingTests(unittest.TestCase):
         result = validation_metrics(rows, [0.9, 0.5, 0.1])
         self.assertAlmostEqual(result["kendall_tau"], 1.0)
         self.assertAlmostEqual(result["per_axis"]["OMIT"]["pairwise_agreement"], 1.0)
+
+    def test_cap_groups_per_axis_keeps_whole_groups(self):
+        rows = [{"group_id": f"g{g}", "axis": "MEANING", "target_score": t} for g in range(10) for t in (1.0, 0.3, 0.0)]
+        kept = cap_groups_per_axis(rows, 7, 1)
+        self.assertEqual(len(kept), 6)
+        self.assertEqual(cap_groups_per_axis(rows, 0, 1), rows)
 
 
 if __name__ == "__main__":

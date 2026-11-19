@@ -48,6 +48,24 @@ def smoke_selection(rows: list[dict], limit: int, seed: int) -> tuple[list[dict]
     return chosen, dev
 
 
+def cap_groups_per_axis(rows: list[dict], limit: int, seed: int) -> list[dict]:
+    """Keep whole groups, at most ``limit`` rows per axis (seeded); limit <= 0 keeps all."""
+    if limit <= 0:
+        return rows
+    groups = group_rows(rows)
+    by_axis: dict[str, list[str]] = defaultdict(list)
+    for gid, members in groups.items():
+        by_axis[members[0]["axis"]].append(gid)
+    rng, kept = random.Random(seed), []
+    for axis in sorted(by_axis):
+        ids = sorted(by_axis[axis]); rng.shuffle(ids); count = 0
+        for gid in ids:
+            if count + len(groups[gid]) > limit:
+                continue
+            kept.extend(groups[gid]); count += len(groups[gid])
+    return kept
+
+
 def batches(rows: list[dict], groups_per_batch: int, seed: int) -> list[list[dict]]:
     groups = group_rows(rows)
     ids = sorted(groups)
@@ -178,7 +196,7 @@ def score_rows(parts, rows: list[dict], batch_size: int = 8) -> list[float]:
 
 
 def train(model_config: Path, data_dir: Path, output_dir: Path, cache_dir: Path,
-          seed: int, smoke_rows: int, max_length: int, eval_steps: int) -> None:
+          seed: int, smoke_rows: int, max_length: int, eval_steps: int, dev_rows_per_axis: int = 0) -> None:
     import torch
     import torch.nn.functional as F
     from transformers import AutoTokenizer
@@ -186,8 +204,11 @@ def train(model_config: Path, data_dir: Path, output_dir: Path, cache_dir: Path,
     random.seed(seed); np.random.seed(seed); torch.manual_seed(seed)
     all_train = list(read_jsonl(data_dir / "train.jsonl"))
     external_dev = list(read_jsonl(data_dir / "dev.jsonl"))
-    train_rows, reserved_dev = smoke_selection(all_train, smoke_rows, seed)
-    dev_rows = external_dev + reserved_dev
+    if smoke_rows > 0:
+        train_rows, reserved_dev = smoke_selection(all_train, smoke_rows, seed)
+    else:  # full run: every training row; model selection on the dev split only
+        train_rows, reserved_dev = all_train, []
+    dev_rows = cap_groups_per_axis(external_dev + reserved_dev, dev_rows_per_axis, seed)
     if not train_rows or not dev_rows:
         raise ValueError("training and development rows are required")
     tokenizer = AutoTokenizer.from_pretrained(cfg["model_id"], revision=cfg["revision"], cache_dir=cache_dir)
@@ -317,12 +338,14 @@ def main() -> None:
     parser.add_argument("--output-dir", required=True, type=Path)
     parser.add_argument("--cache-dir", required=True, type=Path)
     parser.add_argument("--seed", type=int, default=17)
-    parser.add_argument("--smoke-rows", type=int, default=2000)
+    parser.add_argument("--smoke-rows", type=int, default=2000, help="0 = full run on every training row")
+    parser.add_argument("--dev-rows-per-axis", type=int, default=0,
+                        help="cap the in-training dev set per axis (whole groups); 0 = all")
     parser.add_argument("--max-length", type=int, default=256)
     parser.add_argument("--eval-steps", type=int, default=50)
     args = parser.parse_args()
     train(args.model_config.resolve(), args.data_dir.resolve(), args.output_dir.resolve(), args.cache_dir.resolve(),
-          args.seed, args.smoke_rows, args.max_length, args.eval_steps)
+          args.seed, args.smoke_rows, args.max_length, args.eval_steps, args.dev_rows_per_axis)
 
 
 if __name__ == "__main__":
