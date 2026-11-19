@@ -1,0 +1,8 @@
+# Installed into the worktree-local .pipeline_deps directory by the smoke job environment.
+transformers==5.23.0
+huggingface-hub==1.31.0
+tokenizers==0.23.2
+safetensors==0.8.0
+peft==0.21.3
+bitsandbytes==0.47.0
+accelerate==1.10.1

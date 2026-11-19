@@ -1,0 +1,15 @@
+{
+  "key": "llama",
+  "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+  "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+  "mode": "qlora",
+  "variant": "A",
+  "pooling": "last",
+  "learning_rate": 1e-4,
+  "epochs": 1,
+  "patience": 2,
+  "groups_per_batch": 2,
+  "gradient_accumulation_steps": 8,
+  "lora_r": 16,
+  "lora_alpha": 32
+}

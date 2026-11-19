@@ -1,0 +1,16 @@
+{
+  "key": "ezjev",
+  "model_id": "everettjf/ezjev-4b-s3",
+  "revision": "a2faa581dc5e48c0c41ce388d056fed8e8fa6b4d",
+  "mode": "qlora",
+  "variant": "A",
+  "pooling": "last",
+  "text_model_class": "Qwen3_5TextModel",
+  "learning_rate": 1e-4,
+  "epochs": 1,
+  "patience": 2,
+  "groups_per_batch": 2,
+  "gradient_accumulation_steps": 8,
+  "lora_r": 16,
+  "lora_alpha": 32
+}

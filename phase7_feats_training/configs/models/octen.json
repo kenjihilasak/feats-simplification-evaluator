@@ -1,0 +1,15 @@
+{
+  "key": "octen",
+  "model_id": "Octen/Octen-Embedding-8B",
+  "revision": "88695e4f8ed87b4ce08df2fea6ff25bfe0f9875b",
+  "mode": "qlora",
+  "variant": "A",
+  "pooling": "last",
+  "learning_rate": 1e-4,
+  "epochs": 1,
+  "patience": 2,
+  "groups_per_batch": 2,
+  "gradient_accumulation_steps": 8,
+  "lora_r": 16,
+  "lora_alpha": 32
+}

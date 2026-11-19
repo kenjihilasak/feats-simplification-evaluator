@@ -51,5 +51,6 @@ phase5_external_metrics/logs/*.err
 phase6_degraded_corpus/runs/
 phase6_degraded_corpus/logs/
 .venv-phase6-vllm/
+.pipeline_deps/
 phase7_feats_training/runs/
 phase7_feats_training/logs/

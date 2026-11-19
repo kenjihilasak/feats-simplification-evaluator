@@ -13,7 +13,7 @@ from pathlib import Path
 from typing import Any, Iterable, Iterator
 
 
-AXES = ("MEANING", "MOD", "ILLOC")
+AXES = ("OMIT", "SYN", "EXPL", "COMP", "SYNT", "MOD", "ILLOC", "MEANING", "FLUENCY")
 LABEL_SOURCES = ("weak", "synthetic", "human")
 DATASET_SCHEMA = "feats-phase7-axis-example-v1"
 
