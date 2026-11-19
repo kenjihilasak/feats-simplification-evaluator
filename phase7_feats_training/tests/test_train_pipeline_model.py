@@ -37,6 +37,12 @@ class PipelineTrainingTests(unittest.TestCase):
         self.assertEqual(len(kept), 6)
         self.assertEqual(cap_groups_per_axis(rows, 0, 1), rows)
 
+    def test_single_row_head_output_keeps_batch_dimension(self):
+        import torch
+        raw = torch.zeros(1, 1)
+        out = (raw[:, 0] if raw.dim() == 2 else raw).sigmoid()
+        self.assertEqual(out.cpu().tolist(), [0.5])
+
 
 if __name__ == "__main__":
     unittest.main()

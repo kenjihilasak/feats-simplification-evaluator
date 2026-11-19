@@ -191,7 +191,8 @@ def score_rows(parts, rows: list[dict], batch_size: int = 8) -> list[float]:
             if cfg["variant"] == "B":
                 scores = scores[torch.arange(len(batch), device="cuda"),
                                 torch.tensor([axis_index[row["axis"]] for row in batch], device="cuda")]
-            result.extend(scores.squeeze(-1).sigmoid().cpu().tolist())
+            scores = scores[:, 0] if scores.dim() == 2 else scores  # one-row batches stay 1-D
+            result.extend(scores.sigmoid().cpu().tolist())
     return result
 
 
@@ -240,7 +241,8 @@ def train(model_config: Path, data_dir: Path, output_dir: Path, cache_dir: Path,
         raw = head(pooled).float()
         if cfg["variant"] == "B":
             raw = raw[torch.arange(len(rows), device=device), torch.tensor([axis_index[r["axis"]] for r in rows], device=device)]
-        return raw.squeeze(-1).sigmoid()
+        # Keep a batch dimension even for a one-row chunk.
+        return (raw[:, 0] if raw.dim() == 2 else raw).sigmoid()
 
     def predict(rows: list[dict], chunk: int = 8) -> list[float]:
         backbone.eval(); head.eval(); result = []
