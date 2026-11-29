@@ -248,9 +248,35 @@ class S1Database:
         return payload | {
             "queue_rank": row["queue_rank"],
             "llm_suggestion": suggestion,
+            "previous_ideals": self._previous_ideals(row["case_id"], username, str(payload.get("original", ""))),
             "annotation": {"answer": answer, "state": row["state"] or "draft", "version": row["version"] or 0},
             "reviewer_username": username,
         }
+
+    def _previous_ideals(self, case_id: str, username: str, original: str) -> list[dict[str, Any]]:
+        """Ideal versions this reviewer already wrote for the same original sentence in other items (asked for by
+        reviewers, 29 Nov 2026), so one sentence keeps one ideal version. Newest first, one entry per distinct text."""
+        key = " ".join(original.split())
+        if not key:
+            return []
+        with self.connect() as db:
+            rows = db.execute(
+                """SELECT i.case_id, i.axis, i.payload_json, a.state, a.answer_json FROM items i
+                   JOIN annotations a ON a.case_id=i.case_id
+                   WHERE i.reviewer_username=? AND i.case_id!=?
+                   AND COALESCE(json_extract(a.answer_json,'$.ideal_simplification'),'')!=''
+                   ORDER BY a.updated_at DESC""",
+                (username, case_id),
+            ).fetchall()
+        found, seen = [], set()
+        for row in rows:
+            if " ".join(str(json.loads(row["payload_json"]).get("original", "")).split()) != key:
+                continue
+            ideal = str(json.loads(row["answer_json"]).get("ideal_simplification", "")).strip()
+            if ideal and ideal not in seen:
+                seen.add(ideal)
+                found.append({"case_id": row["case_id"], "axis": row["axis"], "state": row["state"], "ideal_simplification": ideal})
+        return found
 
     def get(self, case_id: str, username: str) -> dict[str, Any]:
         with self.connect() as db:

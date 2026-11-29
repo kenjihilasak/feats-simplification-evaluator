@@ -55,3 +55,4 @@
 
 .side-option{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}.side-option .side-versions{margin-top:0;padding-left:.4rem;border-left:2px solid #c8d6cc}.side-which{color:#4b5d51;font-size:.92em}
 .note .hint{display:block;margin:.1rem 0 .3rem;color:#5b6773;font-size:.82rem;font-weight:400}
+.previous-ideal{margin:.2rem 0 .5rem;padding:.6rem .75rem;border:1px solid #c9d6e2;border-left:4px solid #2f6f9f;border-radius:.4rem;background:#f4f8fb}.previous-ideal-title{margin:0 0 .4rem;font-size:.85rem;font-weight:600}.previous-ideal-item{margin:.35rem 0}.previous-ideal-item small{color:#5b6773;font-size:.75rem}.previous-ideal-item blockquote{margin:.2rem 0 .35rem;white-space:pre-wrap;font-size:.9rem}.previous-ideal-item button{font-size:.8rem}
