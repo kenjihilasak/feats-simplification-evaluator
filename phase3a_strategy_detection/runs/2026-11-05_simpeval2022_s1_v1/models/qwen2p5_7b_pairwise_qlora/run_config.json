@@ -1,0 +1,147 @@
+{
+  "schema": "feats-phase3-model-run-v2",
+  "status": "complete",
+  "experiment_id": "2026-11-05_simpeval2022_s1_v1",
+  "model_alias": "qwen2p5_7b_pairwise_qlora",
+  "shard": null,
+  "resume": false,
+  "input_schema": "feats-phase2b-consolidated",
+  "started_at": "2026-11-05T18:03:06.698521+00:00",
+  "requested_config": {
+    "schema": "feats-phase3-experiment-v2",
+    "experiment_id": "2026-11-05_simpeval2022_s1_v1",
+    "input_schema": "feats-phase2b-consolidated",
+    "input_root": "phase6_degraded_corpus/runs/simpeval2022_s1_v1/phase3a_input",
+    "expected_pairs": 180,
+    "runs_root": "phase3a_strategy_detection/runs",
+    "cache_root": "cache/huggingface",
+    "models": {
+      "xlmr_large_focal": "phase3a_strategy_detection/configs/models/xlmr_large_focal.json",
+      "multilingual_e5_large_bce": "phase3a_strategy_detection/configs/models/multilingual_e5_large_bce.json",
+      "qwen2p5_7b_pairwise_qlora": "phase3a_strategy_detection/configs/models/qwen2p5_7b_pairwise_qlora.json",
+      "gemma3_12b_pairwise_qlora": "phase3a_strategy_detection/configs/models/gemma3_12b_pairwise_qlora.json"
+    },
+    "selection": {
+      "files": [
+        "en/feats_consolidated.jsonl"
+      ],
+      "limit_per_file": null
+    }
+  },
+  "requested_config_sha256": "495b19b9860db51a5863594e7c400af19c5049409977fc837b3ea2c9e887800f",
+  "model_config": {
+    "schema": "feats-phase3-model-v1",
+    "backend": "qwen_pairwise",
+    "alias": "qwen2p5_7b_pairwise_qlora",
+    "model_id": "hannah-khallaf/e2r-strategy-qwen2.5-7b-pairwise-qlora",
+    "revision": "4d795bc6b8ae8a1f2f447d2e83a57a4f8ebd711d",
+    "base_model_id": "Qwen/Qwen2.5-7B-Instruct",
+    "base_revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+    "batch_size": 1,
+    "progress_every_pairs": 100,
+    "verbose_predictions": false,
+    "quantization": {
+      "load_in_4bit": true,
+      "quant_type": "nf4",
+      "compute_dtype": "bfloat16",
+      "double_quant": true
+    }
+  },
+  "model_config_sha256": "c4f1f58d2e875551c46f75e18959e717729b1579f501246b286c04059b639e72",
+  "input_manifest_sha256": "b288e2fce0e6fa2a3fafef70804d65f6774dd103b3a618dde5eb18ea18e07421",
+  "model": {
+    "backend": "qwen_pairwise",
+    "alias": "qwen2p5_7b_pairwise_qlora",
+    "model_id": "hannah-khallaf/e2r-strategy-qwen2.5-7b-pairwise-qlora",
+    "revision": "4d795bc6b8ae8a1f2f447d2e83a57a4f8ebd711d",
+    "base_model_id": "Qwen/Qwen2.5-7B-Instruct",
+    "base_revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+    "architecture": "pairwise_causal_lm",
+    "decision_method": "boolean_next_token_probability",
+    "input_mode": "pair",
+    "max_length": 2048,
+    "batch_size": 1,
+    "label_order": [
+      "Synonymy",
+      "Modulation",
+      "Compression",
+      "Explanation",
+      "Syntactic Change",
+      "Omission"
+    ],
+    "label_codes": {
+      "Synonymy": "SYN",
+      "Modulation": "MOD",
+      "Compression": "COMP",
+      "Explanation": "EXPL",
+      "Syntactic Change": "SYNT",
+      "Omission": "OMIT"
+    },
+    "thresholds": {
+      "Synonymy": 0.63,
+      "Modulation": 0.54,
+      "Compression": 0.09,
+      "Explanation": 0.4,
+      "Syntactic Change": 0.2,
+      "Omission": 0.32
+    },
+    "taxonomy_fingerprint": "1d501c0e1437f32d0b498d39a831c9ecda4afa5b3a0e28cab0431bb1cb48e05d",
+    "taxonomy_file_sha256": "a386a1d03fa70bf244473d84ecbd6e26d2aa2cd0f9a8536d71770164bed04e26",
+    "reference_files": {
+      "adapter_config.json": "e387e36400a83c432a05de58fbbfe413e73c600413e7c33ccd749ea34904aa28",
+      "inference_config.json": "192503029420876692aaaa9a00ed3d8e39199c46f5fcde7631e17aca719b36bf",
+      "thresholds.json": "8ae430db00ff17428f2ef859c7aba50ab7319b8c3c6649cd51fc5dedbcd92702",
+      "e2r_taxonomy.yaml": "a386a1d03fa70bf244473d84ecbd6e26d2aa2cd0f9a8536d71770164bed04e26",
+      "reference_implementation/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reference_implementation/binary_relevance.py": "4b9ce7a58a7a223dc8a3707b2680147f409d17094d18554c13d1c23c1c0caf8c",
+      "reference_implementation/taxonomy.py": "729aa6e6503df064076f06c482a64690831ad33869e15c24a2597e2d16e07221",
+      "tokenizer_config.json": "04b1682c59acbd057f4c9072297faa73d56fc9de053094c659cdb4c464f58f86",
+      "tokenizer.json": "3fd169731d2cbde95e10bf356d66d5997fd885dd8dbb6fb4684da3f23b2585d8",
+      "chat_template.jinja": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f"
+    },
+    "quantization": {
+      "load_in_4bit": true,
+      "quant_type": "nf4",
+      "compute_dtype": "bfloat16",
+      "double_quant": true
+    }
+  },
+  "environment": {
+    "python": "3.10.20",
+    "platform": "Linux-5.14.0-427.33.1.el9_4.x86_64-x86_64-with-glibc2.34",
+    "packages": {
+      "torch": "2.7.1+cu126",
+      "transformers": "5.7.0",
+      "peft": "0.19.1",
+      "bitsandbytes": "0.50.0",
+      "accelerate": "1.13.0",
+      "huggingface-hub": "1.13.0",
+      "PyYAML": "6.0.3",
+      "safetensors": "0.7.0"
+    }
+  },
+  "hardware": {
+    "cpu": "x86_64",
+    "slurm_job_id": "9212696",
+    "cuda_available": true,
+    "cuda_device_count": 1,
+    "cuda_device_name": "NVIDIA L40S"
+  },
+  "completed_at": "2026-11-05T18:05:04.087400+00:00",
+  "elapsed_seconds": 118.51065277121961,
+  "processed_pairs": 180,
+  "timings": {
+    "prepare_seconds": 1.121781743131578,
+    "model_load_seconds": 20.015301906038076,
+    "inference_seconds": 95.2642413340509
+  },
+  "outputs": [
+    {
+      "input_file": "en/feats_consolidated.jsonl",
+      "output_file": "predictions/en/feats_consolidated.jsonl",
+      "pairs": 180,
+      "seconds": 95.26230636425316,
+      "output_sha256": "ce4fa935c10ee5210234724185f91f0060a2d442a8e8bfee0cbbc2c2a38b9ecd"
+    }
+  ]
+}

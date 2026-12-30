@@ -1,0 +1,19 @@
+{
+  "schema": "feats-phase3-validation-v1",
+  "experiment_id": "2026-11-05_simpeval2022_s1_v1",
+  "legacy_run_id": null,
+  "model_alias": "gemma3_12b_pairwise_qlora",
+  "shard": null,
+  "valid": true,
+  "expected_pairs": 180,
+  "observed_pairs": 180,
+  "files": [
+    {
+      "input_file": "en/feats_consolidated.jsonl",
+      "output_file": "predictions/en/feats_consolidated.jsonl",
+      "expected_pairs": 180,
+      "observed_pairs": 180
+    }
+  ],
+  "errors": []
+}

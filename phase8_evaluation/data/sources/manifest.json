@@ -1,0 +1,50 @@
+{
+  "path_base": "repository root",
+  "files": [
+    {
+      "file": "simpeval-2022/simpeval_2022.csv",
+      "source": "phase6_degraded_corpus/runs/mmi_en_v2/pools/evaluation_sources/lens_heineman/data/simpeval_2022.csv",
+      "sha256": "205b20c27f7fb9caa9a42f9abdf4b52d16b4f53746dddb712d085a9f788fcb6a"
+    },
+    {
+      "file": "simplicity-da/simplicity_DA.csv",
+      "source": "phase6_degraded_corpus/runs/mmi_en_v2/pools/evaluation_sources/simplicity_da/data/simplicity_DA.csv",
+      "sha256": "a2685421198193a11570aac07434ed25499f5120ba60d2329133ae8b489e57e9"
+    },
+    {
+      "file": "structural-simplicity/structural_simplicity.csv",
+      "source": "phase6_degraded_corpus/runs/mmi_en_v2/pools/evaluation_sources/simplicity_da/data/structural_simplicity.csv",
+      "sha256": "dce07db9748b1d234894ec2df586a8f5bc667d0a7c5ab819b7e698e8c58742ca"
+    },
+    {
+      "file": "human-likert/questeval_simplification_likert_ratings.csv",
+      "source": "phase6_degraded_corpus/runs/mmi_en_v2/pools/evaluation_sources/questeval_human_evaluations/simplification_human_evaluations/questeval_simplification_likert_ratings.csv",
+      "sha256": "f893ad5a7177e915e7dbd10447327cffa4807f164c056c80799c14ff7b182b64"
+    },
+    {
+      "file": "med-easi/med-train.csv",
+      "source": "phase8_evaluation/runs/papers_en_v1/med-train.csv",
+      "sha256": "b9810b031587a392e226c74789de83ba0a3e1856dd38ae237b830696e69b1890",
+      "upstream": "https://huggingface.co/datasets/cbasu/Med-EASi/resolve/10f8cb0f25f8aa4d74723f8b625e894ccaae8d3d/train.csv"
+    },
+    {
+      "file": "med-easi/med-validation.csv",
+      "source": "phase8_evaluation/runs/papers_en_v1/med-validation.csv",
+      "sha256": "fe3064373478d7b872186cb1953d93f2ff2b3a94ae8f406348689925c63d669b",
+      "upstream": "https://huggingface.co/datasets/cbasu/Med-EASi/resolve/10f8cb0f25f8aa4d74723f8b625e894ccaae8d3d/validation.csv"
+    },
+    {
+      "file": "med-easi/med-test.csv",
+      "source": "phase8_evaluation/runs/papers_en_v1/med-test.csv",
+      "sha256": "81d602b379fabaa0297cbd3938944f97e3f7eda6e87593ff1a68860ddfa0e48f",
+      "upstream": "https://huggingface.co/datasets/cbasu/Med-EASi/resolve/10f8cb0f25f8aa4d74723f8b625e894ccaae8d3d/test.csv"
+    },
+    {
+      "file": "simpeval-past/simpeval_past.csv",
+      "source": "phase6_degraded_corpus/runs/mmi_en_v2/pools/evaluation_sources/lens_heineman/data/simpeval_past.csv",
+      "sha256": "85be6e62e592357d0dc3b77195d364bb67203ac019c13769ebd2fc31bc92f564",
+      "dataset": "SimpEval PAST",
+      "description": "2,400 system outputs from 100 source sentences and 24 systems, with five human ratings and z-scores per output"
+    }
+  ]
+}

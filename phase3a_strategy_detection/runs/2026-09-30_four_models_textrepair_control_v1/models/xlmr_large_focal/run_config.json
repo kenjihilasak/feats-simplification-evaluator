@@ -1,0 +1,224 @@
+{
+  "schema": "feats-phase3-model-run-v2",
+  "status": "complete",
+  "experiment_id": "2026-09-30_four_models_textrepair_control_v1",
+  "model_alias": "xlmr_large_focal",
+  "shard": null,
+  "resume": true,
+  "input_schema": "feats-phase2b-consolidated",
+  "started_at": "2026-09-30T19:37:23.664681+00:00",
+  "requested_config": {
+    "schema": "feats-phase3-experiment-v2",
+    "experiment_id": "2026-09-30_four_models_textrepair_control_v1",
+    "input_schema": "feats-phase2b-consolidated",
+    "input_root": "phase3a_strategy_detection/inputs/2026-09-30_textrepair_control_v1",
+    "expected_pairs": 1000,
+    "runs_root": "phase3a_strategy_detection/runs",
+    "cache_root": "cache/huggingface",
+    "models": {
+      "xlmr_large_focal": "phase3a_strategy_detection/configs/models/xlmr_large_focal.json",
+      "multilingual_e5_large_bce": "phase3a_strategy_detection/configs/models/multilingual_e5_large_bce.json",
+      "qwen2p5_7b_pairwise_qlora": "phase3a_strategy_detection/configs/models/qwen2p5_7b_pairwise_qlora.json",
+      "gemma3_12b_pairwise_qlora": "phase3a_strategy_detection/configs/models/gemma3_12b_pairwise_qlora.json"
+    },
+    "selection": {
+      "files": [
+        "ar/feats_consolidated.jsonl",
+        "ca/feats_consolidated.jsonl",
+        "de/feats_consolidated.jsonl",
+        "en/feats_consolidated.jsonl",
+        "es/feats_consolidated.jsonl",
+        "fr/feats_consolidated.jsonl",
+        "it/feats_consolidated.jsonl",
+        "ja/feats_consolidated.jsonl",
+        "pt-BR/feats_consolidated.jsonl",
+        "ru/feats_consolidated.jsonl",
+        "sl/feats_consolidated.jsonl",
+        "ur/feats_consolidated.jsonl"
+      ],
+      "limit_per_file": null
+    }
+  },
+  "requested_config_sha256": "662c2127b0bf8b6e9f49597a1c842db3a60a81477d25298292adafb1e72dd918",
+  "model_config": {
+    "schema": "feats-phase3-model-v1",
+    "backend": "encoder_multilabel",
+    "alias": "xlmr_large_focal",
+    "model_id": "hannah-khallaf/e2r-strategy-xlmr-large-focal",
+    "revision": "15711217cb45e6c23effcdd5e55cc5b42b11613a",
+    "architecture": "xlm_roberta_large_pair_classifier",
+    "training_loss": "focal",
+    "max_length": 512,
+    "batch_size": 16,
+    "progress_every_pairs": 10000,
+    "standard_prefix": "",
+    "rewrite_prefix": "",
+    "thresholds": {
+      "Synonymy": 0.46,
+      "Modulation": 0.46,
+      "Compression": 0.46,
+      "Explanation": 0.46,
+      "Syntactic Change": 0.46,
+      "Omission": 0.46
+    }
+  },
+  "model_config_sha256": "f15ce93d26b0645ebc929a059c2b3907b23106f85c4e47dfd589879d09179391",
+  "input_manifest_sha256": "10e098b0d9ab04863e93fd4c49a276824d5e442a0c17f1bf8acbf681c86e7774",
+  "model": {
+    "backend": "encoder_multilabel",
+    "alias": "xlmr_large_focal",
+    "model_id": "hannah-khallaf/e2r-strategy-xlmr-large-focal",
+    "revision": "15711217cb45e6c23effcdd5e55cc5b42b11613a",
+    "architecture": "xlm_roberta_large_pair_classifier",
+    "training_loss": "focal",
+    "input_mode": "pair",
+    "standard_prefix": "",
+    "rewrite_prefix": "",
+    "max_length": 512,
+    "batch_size": 16,
+    "label_order": [
+      "Synonymy",
+      "Modulation",
+      "Compression",
+      "Explanation",
+      "Syntactic Change",
+      "Omission"
+    ],
+    "thresholds": {
+      "Synonymy": 0.46,
+      "Modulation": 0.46,
+      "Compression": 0.46,
+      "Explanation": 0.46,
+      "Syntactic Change": 0.46,
+      "Omission": 0.46
+    },
+    "metadata_files": {
+      "README.md": "d5f4cb328ccf5f2634cd1984d4ab435d9aa2c622f364af92b92223a934d86ed3",
+      "config.json": "6d927a36acee064db6cc50b1ab327c0ba11d7c013d75cc6f3c8f48cecc3c2333",
+      "label_order.json": "53a9ac7105567d6db7e83892c8e1d5fd9e00b053fac50886386adea6c67ac69f",
+      "model-00001-of-00002.safetensors": "5ee99373ff077f03d6104d72d516a1d0527f022b6ff5915b7d02f4be51adc0b1",
+      "model-00002-of-00002.safetensors": "73e14c7a0eaf000cb7039393d44de0c73662290614792701df3e16d4a172e6cb",
+      "model.safetensors.index.json": "bf7a3f69820ab4afae61c5028436edb3d8648cfe63fa49741e539049a7809496",
+      "modeling_e2r_xlmr.py": "828af9275dc6dd896533cf273c308b5e1cb3a2a7de0b1935e7bd9a8de0e6be9b",
+      "thresholds.json": "b2b432b9c56854000958ee90597278c85345bf97bb48125a8da9c568a6ea8862",
+      "tokenizer.json": "acbd420e2269cdc1ef45332d3d5c418be4aef6b8cb5a0b7ccae0893485307153",
+      "tokenizer_config.json": "0f078f36a89267073a1e44353823c663117b1e6dfbbda07680cdca9bbe94ba61",
+      "training_resolved_config.yaml": "22ba45f8a7d5ce3b2e51d4788e2787f4353c5a858c3f74c9c7f067f01a073936"
+    }
+  },
+  "environment": {
+    "python": "3.10.20",
+    "platform": "Linux-5.14.0-427.33.1.el9_4.x86_64-x86_64-with-glibc2.34",
+    "packages": {
+      "torch": "2.7.1+cu126",
+      "transformers": "5.7.0",
+      "peft": "0.19.1",
+      "bitsandbytes": "0.50.0",
+      "accelerate": "1.13.0",
+      "huggingface-hub": "1.13.0",
+      "PyYAML": "6.0.3",
+      "safetensors": "0.7.0"
+    }
+  },
+  "hardware": {
+    "cpu": "x86_64",
+    "slurm_job_id": "8018083",
+    "cuda_available": true,
+    "cuda_device_count": 1,
+    "cuda_device_name": "NVIDIA L40S"
+  },
+  "completed_at": "2026-09-30T19:37:35.673467+00:00",
+  "elapsed_seconds": 12.762304227799177,
+  "processed_pairs": 1000,
+  "timings": {
+    "prepare_seconds": 0.7535217143595219,
+    "model_load_seconds": 6.203823532909155,
+    "inference_seconds": 1.744943568482995
+  },
+  "outputs": [
+    {
+      "input_file": "ar/feats_consolidated.jsonl",
+      "output_file": "predictions/ar/feats_consolidated.jsonl",
+      "pairs": 84,
+      "seconds": 0.902888759970665,
+      "output_sha256": "3036a00d05144291fa1aff98e6a58d41bc2a62c734d9cc2b4f2705c9ca497ce9"
+    },
+    {
+      "input_file": "ca/feats_consolidated.jsonl",
+      "output_file": "predictions/ca/feats_consolidated.jsonl",
+      "pairs": 84,
+      "seconds": 0.09033809788525105,
+      "output_sha256": "416acabf176e2e8b03182bdb6d5988b4e6e56265eadd3c8bcd591dc0686f7520"
+    },
+    {
+      "input_file": "de/feats_consolidated.jsonl",
+      "output_file": "predictions/de/feats_consolidated.jsonl",
+      "pairs": 84,
+      "seconds": 0.080044224858284,
+      "output_sha256": "0afe010e0f1fefba74246954326b0edbdfe6e2528449c4e14e3d1991383af8c6"
+    },
+    {
+      "input_file": "en/feats_consolidated.jsonl",
+      "output_file": "predictions/en/feats_consolidated.jsonl",
+      "pairs": 84,
+      "seconds": 0.06481157802045345,
+      "output_sha256": "7ab6ae98859145366c5cfb614ab41ccf2975064fc76d3e0830dfbbd07b2a2629"
+    },
+    {
+      "input_file": "es/feats_consolidated.jsonl",
+      "output_file": "predictions/es/feats_consolidated.jsonl",
+      "pairs": 83,
+      "seconds": 0.09681127592921257,
+      "output_sha256": "5314641ef3553af6f293415c1f7d4d60d0cd01cddb2f6f685e0eac7a740789f2"
+    },
+    {
+      "input_file": "fr/feats_consolidated.jsonl",
+      "output_file": "predictions/fr/feats_consolidated.jsonl",
+      "pairs": 83,
+      "seconds": 0.08000503480434418,
+      "output_sha256": "d0dbf83c0fcd2fbdcc96c31a0b2afac26f7f1c1f6f9d79106c6bde89f1f40f20"
+    },
+    {
+      "input_file": "it/feats_consolidated.jsonl",
+      "output_file": "predictions/it/feats_consolidated.jsonl",
+      "pairs": 83,
+      "seconds": 0.07832155376672745,
+      "output_sha256": "d86654c58d940de586cc943681a849dfc0d72972108a8418c6c97c064002b101"
+    },
+    {
+      "input_file": "ja/feats_consolidated.jsonl",
+      "output_file": "predictions/ja/feats_consolidated.jsonl",
+      "pairs": 83,
+      "seconds": 0.04871559888124466,
+      "output_sha256": "bf82d875a94b1fa22a59135dde71d76a3e3874972792eb9dc2e9b76c2df12f76"
+    },
+    {
+      "input_file": "pt-BR/feats_consolidated.jsonl",
+      "output_file": "predictions/pt-BR/feats_consolidated.jsonl",
+      "pairs": 83,
+      "seconds": 0.06805066950619221,
+      "output_sha256": "97b731ded6daa03d1362b0548f30817bb822f8c11fb2ff6f4474fafbba1aab44"
+    },
+    {
+      "input_file": "ru/feats_consolidated.jsonl",
+      "output_file": "predictions/ru/feats_consolidated.jsonl",
+      "pairs": 83,
+      "seconds": 0.07507037743926048,
+      "output_sha256": "5a142cd03157488c35bb7d9dd8ba268f33a0a5baf39ac5f59742f64e7626c8c6"
+    },
+    {
+      "input_file": "sl/feats_consolidated.jsonl",
+      "output_file": "predictions/sl/feats_consolidated.jsonl",
+      "pairs": 83,
+      "seconds": 0.08081930503249168,
+      "output_sha256": "5060be9197e9612f005bf07be51a9ad1c45603ac624084c873109115c4d6b52e"
+    },
+    {
+      "input_file": "ur/feats_consolidated.jsonl",
+      "output_file": "predictions/ur/feats_consolidated.jsonl",
+      "pairs": 83,
+      "seconds": 0.0683316495269537,
+      "output_sha256": "da49d53b546272e3e0b790322b612329294dbc6aeb11945ec5b005adc31c9f80"
+    }
+  ]
+}

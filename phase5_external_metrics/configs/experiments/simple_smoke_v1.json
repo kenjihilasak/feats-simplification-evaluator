@@ -1,0 +1,12 @@
+{
+  "schema": "feats-phase5-external-metrics-experiment-v1",
+  "experiment_id": "simple_smoke_v1",
+  "input_file": "phase5_external_metrics/inputs/smoke_en.jsonl",
+  "expected_pairs": 32,
+  "runs_root": "phase5_external_metrics/runs",
+  "cache_root": "cache/huggingface",
+  "metrics": {
+    "simple_base": "phase5_external_metrics/configs/models/simple_base.json",
+    "simple_large": "phase5_external_metrics/configs/models/simple_large.json"
+  }
+}

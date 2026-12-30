@@ -56,14 +56,21 @@ def validate(
                 raise ValueError(f"Native score field mismatch at {pair_id}.")
             if row.get("original_sha256") != text_sha256(str(source["original"])) or row.get("simple_sha256") != text_sha256(str(source["simple"])):
                 raise ValueError(f"Text hash mismatch at {pair_id}.")
-            truncated += bool(row.get("diagnostics", {}).get("truncated", False))
+            if "evaluation_id" in source and row.get("evaluation_id") != source["evaluation_id"]:
+                raise ValueError(f"Evaluation ID mismatch at {pair_id}.")
+            diagnostics = row.get("diagnostics", {})
+            if score_field == "simple_score":
+                sigma = diagnostics.get("sigma")
+                if not -1 <= score <= 1 or not isinstance(sigma, (int, float)) or not (0 < sigma < math.inf):
+                    raise ValueError(f"Invalid SIMPLE score or uncertainty at {pair_id}.")
+            truncated += bool(diagnostics.get("truncated", False))
             observed += 1
     report = {
         "schema": "feats-phase5-external-metric-validation-v1",
         "valid": True,
         "metric_alias": metric_alias,
         "observed_pairs": observed,
-        "truncated_pairs": truncated,
+        "truncated_pairs": None if score_field == "simple_score" else truncated,
         "output_sha256": sha256(output_path),
     }
     report_path = root / "reports" / "validation.json"

@@ -1,0 +1,125 @@
+{
+  "valid": true,
+  "validated_at_utc": "2026-09-17T22:55:40.992589+00:00",
+  "cleaned_observations": 134367,
+  "identity_rows_used": 134367,
+  "consolidated_pairs": 133800,
+  "output_files": 11,
+  "cleaned_observations_by_language": {
+    "ca": 232,
+    "de": 124,
+    "en": 73701,
+    "es": 1930,
+    "fr": 31259,
+    "it": 4236,
+    "ja": 3846,
+    "pt-BR": 123,
+    "ru": 18900,
+    "sl": 14,
+    "ur": 2
+  },
+  "consolidated_pairs_by_language": {
+    "ca": 232,
+    "de": 107,
+    "en": 73586,
+    "es": 1930,
+    "fr": 31042,
+    "it": 4236,
+    "ja": 3812,
+    "pt-BR": 85,
+    "ru": 18754,
+    "sl": 14,
+    "ur": 2
+  },
+  "files": [
+    {
+      "language": "ca",
+      "file": "feats_consolidated.jsonl",
+      "consolidated_pairs": 232,
+      "cleaned_observations": 232,
+      "bytes": 345358,
+      "sha256": "27f9931ffe94592fb8632becce0066aa08d547915197e3ded09346740ff2e55d"
+    },
+    {
+      "language": "de",
+      "file": "feats_consolidated.jsonl",
+      "consolidated_pairs": 107,
+      "cleaned_observations": 124,
+      "bytes": 138495,
+      "sha256": "fdaf82f89d1e20ccb23b1610629f8e834060ac7b6d9c076f7394a11d370a3507"
+    },
+    {
+      "language": "en",
+      "file": "feats_consolidated.jsonl",
+      "consolidated_pairs": 73586,
+      "cleaned_observations": 73701,
+      "bytes": 88475095,
+      "sha256": "db86653c6be3dd2fb8a729d9e6bcce12cd183bd0f0efde9a5d2c8dc4537152f3"
+    },
+    {
+      "language": "es",
+      "file": "feats_consolidated.jsonl",
+      "consolidated_pairs": 1930,
+      "cleaned_observations": 1930,
+      "bytes": 2520417,
+      "sha256": "0846f06262fe771de05d0f51eccff1c8451821c601e13510766ce34b2f96d1f7"
+    },
+    {
+      "language": "fr",
+      "file": "feats_consolidated.jsonl",
+      "consolidated_pairs": 31042,
+      "cleaned_observations": 31259,
+      "bytes": 38557402,
+      "sha256": "ede7f20823a621fad7c4d82e4aa9ea0dce02a0c6ef69556bef1fc0adaa788dc0"
+    },
+    {
+      "language": "it",
+      "file": "feats_consolidated.jsonl",
+      "consolidated_pairs": 4236,
+      "cleaned_observations": 4236,
+      "bytes": 4809127,
+      "sha256": "e1e799146fcd56144fa4b109b34342bc40bd2fb2d7c92dd60041cfeaa9e513a4"
+    },
+    {
+      "language": "ja",
+      "file": "feats_consolidated.jsonl",
+      "consolidated_pairs": 3812,
+      "cleaned_observations": 3846,
+      "bytes": 4194100,
+      "sha256": "98542afe4b492f99c28bfe320186e8ef6587ddf2a94604e7f8aa429768e6ffbd"
+    },
+    {
+      "language": "pt-BR",
+      "file": "feats_consolidated.jsonl",
+      "consolidated_pairs": 85,
+      "cleaned_observations": 123,
+      "bytes": 117003,
+      "sha256": "b0d308a88c48c649ad59cca699de1d5f9d55dec5cfd6fb566cc2b39f09724d92"
+    },
+    {
+      "language": "ru",
+      "file": "feats_consolidated.jsonl",
+      "consolidated_pairs": 18754,
+      "cleaned_observations": 18900,
+      "bytes": 26191241,
+      "sha256": "76814bd0f013e0c1236f0dfa76dd83eaab6162065d6e362180e8f8c0c07ad396"
+    },
+    {
+      "language": "sl",
+      "file": "feats_consolidated.jsonl",
+      "consolidated_pairs": 14,
+      "cleaned_observations": 14,
+      "bytes": 15893,
+      "sha256": "1cec39c36f6e4953adfdcfa9b491112e928e80ab8a1b16837944f2b400f22bd0"
+    },
+    {
+      "language": "ur",
+      "file": "feats_consolidated.jsonl",
+      "consolidated_pairs": 2,
+      "cleaned_observations": 2,
+      "bytes": 2088,
+      "sha256": "27f4903166c97e1978e2f38c637b83e91513fd1ba5f6bc2b7a6f0e5f163b542a"
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,18 @@
+{
+  "schema": "feats-phase3-experiment-v2",
+  "experiment_id": "2026-08-27_gemma3_phase2b_smoke_v1",
+  "input_schema": "feats-phase2b-consolidated",
+  "input_root": "phase3a_strategy_detection/samples/2026-08-20_phase2b_stratified_25_random_5_longest_v1",
+  "runs_root": "phase3a_strategy_detection/runs",
+  "cache_root": "cache/huggingface",
+  "models": {
+    "gemma3_12b_pairwise_qlora": "phase3a_strategy_detection/configs/models/gemma3_12b_pairwise_qlora.json"
+  },
+  "selection": {
+    "files": [
+      "en/feats_consolidated.jsonl",
+      "es/feats_consolidated.jsonl"
+    ],
+    "limit_per_file": 1
+  }
+}

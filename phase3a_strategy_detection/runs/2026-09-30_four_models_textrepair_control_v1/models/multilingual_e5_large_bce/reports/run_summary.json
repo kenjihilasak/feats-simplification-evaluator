@@ -1,0 +1,106 @@
+{
+  "experiment_id": "2026-09-30_four_models_textrepair_control_v1",
+  "model_alias": "multilingual_e5_large_bce",
+  "legacy_run_id": null,
+  "shard": null,
+  "processed_pairs": 1000,
+  "binary_decisions": 6000,
+  "elapsed_seconds": 12.255361696705222,
+  "prepare_seconds": 0.6486112792044878,
+  "model_load_seconds": 6.097949897870421,
+  "inference_seconds": 1.111339706927538,
+  "hardware": {
+    "cpu": "x86_64",
+    "slurm_job_id": "8016905",
+    "cuda_available": true,
+    "cuda_device_count": 1,
+    "cuda_device_name": "NVIDIA L40S"
+  },
+  "inference_seconds_per_pair": 0.001111339706927538,
+  "outputs": [
+    {
+      "input_file": "ar/feats_consolidated.jsonl",
+      "output_file": "predictions/ar/feats_consolidated.jsonl",
+      "pairs": 84,
+      "seconds": 0.27515086717903614,
+      "output_sha256": "2afe5c360e35f6ccb25c728a6a967e918c4fcfe2363102a2ce1500b5ac1743de"
+    },
+    {
+      "input_file": "ca/feats_consolidated.jsonl",
+      "output_file": "predictions/ca/feats_consolidated.jsonl",
+      "pairs": 84,
+      "seconds": 0.08905300498008728,
+      "output_sha256": "a8b5da1241f351525ba69e48a879321251cbb712d8fe584610ae24aedece960e"
+    },
+    {
+      "input_file": "de/feats_consolidated.jsonl",
+      "output_file": "predictions/de/feats_consolidated.jsonl",
+      "pairs": 84,
+      "seconds": 0.07915596291422844,
+      "output_sha256": "16f2c0b2f20cc41ca7d13c01338d11e15175807ed135f28cbb4a38bcdcbcceeb"
+    },
+    {
+      "input_file": "en/feats_consolidated.jsonl",
+      "output_file": "predictions/en/feats_consolidated.jsonl",
+      "pairs": 84,
+      "seconds": 0.06452497467398643,
+      "output_sha256": "26a8eded108a570c944cca0da200501664a54c2d273ffe369bb670dcc822efc8"
+    },
+    {
+      "input_file": "es/feats_consolidated.jsonl",
+      "output_file": "predictions/es/feats_consolidated.jsonl",
+      "pairs": 83,
+      "seconds": 0.09728477336466312,
+      "output_sha256": "d1713af15779c74bee0d9d6cb88a8dfb8e6cb9331cc1349212cab9f81ac8bed6"
+    },
+    {
+      "input_file": "fr/feats_consolidated.jsonl",
+      "output_file": "predictions/fr/feats_consolidated.jsonl",
+      "pairs": 83,
+      "seconds": 0.08699727430939674,
+      "output_sha256": "db6667860ce4f00982ec80667bc9f91652409787c353b22b9a46cdabe7405899"
+    },
+    {
+      "input_file": "it/feats_consolidated.jsonl",
+      "output_file": "predictions/it/feats_consolidated.jsonl",
+      "pairs": 83,
+      "seconds": 0.07876058295369148,
+      "output_sha256": "67b2bcc938cdf162dbf0b142c46068ef49f8f870fbe4bbbc410254b96ec01a22"
+    },
+    {
+      "input_file": "ja/feats_consolidated.jsonl",
+      "output_file": "predictions/ja/feats_consolidated.jsonl",
+      "pairs": 83,
+      "seconds": 0.04987266846001148,
+      "output_sha256": "80fa889bdd3e9cd200c5da17bfe60ae0468e8597d09351e67001a6c356d18b99"
+    },
+    {
+      "input_file": "pt-BR/feats_consolidated.jsonl",
+      "output_file": "predictions/pt-BR/feats_consolidated.jsonl",
+      "pairs": 83,
+      "seconds": 0.06807408295571804,
+      "output_sha256": "f7574c68610540dde9a2b97f9f40fdb7ce5a05bd97ce099563f913d9bdc9db5a"
+    },
+    {
+      "input_file": "ru/feats_consolidated.jsonl",
+      "output_file": "predictions/ru/feats_consolidated.jsonl",
+      "pairs": 83,
+      "seconds": 0.07893896475434303,
+      "output_sha256": "359df45bae469239ddc87ecfbeba2490f806a3dfa9ab9f635505f067e5246952"
+    },
+    {
+      "input_file": "sl/feats_consolidated.jsonl",
+      "output_file": "predictions/sl/feats_consolidated.jsonl",
+      "pairs": 83,
+      "seconds": 0.08221475593745708,
+      "output_sha256": "bfd4de09255434c95e4497144d6401d85959db01e0471401d6ebe0c274ed2d8a"
+    },
+    {
+      "input_file": "ur/feats_consolidated.jsonl",
+      "output_file": "predictions/ur/feats_consolidated.jsonl",
+      "pairs": 83,
+      "seconds": 0.05056711100041866,
+      "output_sha256": "8d63aa2d988b46fd59726661c44b3a1eb65348eb85c65fb5c6ecc50ebaca5f0c"
+    }
+  ]
+}

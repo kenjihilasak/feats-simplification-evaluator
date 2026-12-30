@@ -1,0 +1,119 @@
+{
+  "errors": [],
+  "files": [
+    {
+      "bytes": 623982,
+      "language": "ar",
+      "original_ids": 231,
+      "pair_ids": 231,
+      "repaired_rows": 0,
+      "rows": 231,
+      "sha256": "1f9f4c5034c89f3258b472a3598aa30c6802ecfe5bb80d717e7d73b9479f59fd"
+    },
+    {
+      "bytes": 1643808,
+      "language": "ca",
+      "original_ids": 727,
+      "pair_ids": 727,
+      "repaired_rows": 1,
+      "rows": 727,
+      "sha256": "315354c7038d7577f4f4114e4b34474385a5dd0d679bc2a2efd099ac535a65d8"
+    },
+    {
+      "bytes": 1039793,
+      "language": "de",
+      "original_ids": 529,
+      "pair_ids": 529,
+      "repaired_rows": 1,
+      "rows": 529,
+      "sha256": "6c90de3b903a40a5abf58b073681c2596d6bb2c8ae2ba89d7162c2daf3974e36"
+    },
+    {
+      "bytes": 640669713,
+      "language": "en",
+      "original_ids": 335918,
+      "pair_ids": 348520,
+      "repaired_rows": 61982,
+      "rows": 348520,
+      "sha256": "52cc2c0b1124a9da6908569bb4e8f0681f1c11328e9ff1ef22f459781031e3d3"
+    },
+    {
+      "bytes": 12972419,
+      "language": "es",
+      "original_ids": 6488,
+      "pair_ids": 6489,
+      "repaired_rows": 5,
+      "rows": 6489,
+      "sha256": "f6c73315737185caf3280cc943bbf65377774f4cfe56878b0b31a099674fc992"
+    },
+    {
+      "bytes": 477831711,
+      "language": "fr",
+      "original_ids": 237240,
+      "pair_ids": 245746,
+      "repaired_rows": 42944,
+      "rows": 245746,
+      "sha256": "0ad65e557982ea245822f8bec36060058bef1524c3b3296c29915d6025a8d4b3"
+    },
+    {
+      "bytes": 101570934,
+      "language": "it",
+      "original_ids": 30176,
+      "pair_ids": 65332,
+      "repaired_rows": 58,
+      "rows": 65332,
+      "sha256": "1f443ea8af9a8f82b3e177ae05e24fc5d4ece3de49f17538276473d2361e9095"
+    },
+    {
+      "bytes": 55668624,
+      "language": "ja",
+      "original_ids": 32113,
+      "pair_ids": 35081,
+      "repaired_rows": 0,
+      "rows": 35081,
+      "sha256": "aa9b7f4461af7f956da217d783442da3776453f72ccadc558f2fff4258888e3b"
+    },
+    {
+      "bytes": 2272298,
+      "language": "pt-BR",
+      "original_ids": 1113,
+      "pair_ids": 1113,
+      "repaired_rows": 20,
+      "rows": 1113,
+      "sha256": "685ecff6dc9809052fa688e5d8ec7c68f6ad2383555b6aac5cb114efecdd6d49"
+    },
+    {
+      "bytes": 331613057,
+      "language": "ru",
+      "original_ids": 137763,
+      "pair_ids": 150056,
+      "repaired_rows": 548,
+      "rows": 150056,
+      "sha256": "c07c91768d74e7ab93cc2b3273303bd23a1e8da28f7cdcbb224a7c8e1082d53d"
+    },
+    {
+      "bytes": 674980,
+      "language": "sl",
+      "original_ids": 405,
+      "pair_ids": 407,
+      "repaired_rows": 0,
+      "rows": 407,
+      "sha256": "1f4780b5c29b905907890d3002727a92f7cc62f51c6e072c4322bc46c601e720"
+    },
+    {
+      "bytes": 399490,
+      "language": "ur",
+      "original_ids": 187,
+      "pair_ids": 255,
+      "repaired_rows": 0,
+      "rows": 255,
+      "sha256": "da6e7d1196514c32ca0a978b2913c1910329a856eff36d0908d6481b7d733ccc"
+    }
+  ],
+  "input_root": "phase2b_consolidation/data",
+  "output_root": "phase2b_consolidation/runs/2026-09-29_base_textrepair_v1/data",
+  "repair_version": "feats-text-repair-v1.1",
+  "schema": "feats-text-repair-validation-v1",
+  "valid": true,
+  "validated_at_utc": "2026-09-29T13:45:24.054396+00:00"
+}

@@ -1,0 +1,13 @@
+{
+  "run_id": "2026-09-02_complexity_target_simple_smp01_labse062_095_full_flat_v3",
+  "score_source_run_id": "2026-08-05_complexity_smp01_labse062_095_full_flat_v2",
+  "input_root": "phase1_normalization/data",
+  "runs_root": "phase2a_cleaning/runs",
+  "limit_per_file": null,
+  "filters": {
+    "smp_threshold": 0.1,
+    "require_target_confidently_simple": true,
+    "labse_min": 0.62,
+    "labse_max": 0.95
+  }
+}

@@ -5,7 +5,7 @@ reference-free external baselines: LENS-SALSA and REFEREE. It is an audit and
 evaluation layer only. Its scores never filter the corpus and are not training
 labels or FEATS features.
 
-Both metrics are English models. Any non-English record fails before model
+The learned models in this phase are English models. Any non-English record fails before model
 loading; Phase 5 does not translate or emit exploratory multilingual scores.
 
 ## Inputs and outputs
@@ -147,3 +147,33 @@ Tests use fake backends and require no checkpoint or network access. They cover
 batching, hashes, native fields, immutable outputs, resume-prefix checks,
 sharding/consolidation order, deterministic sampling, duplicate IDs,
 English-only enforcement and non-finite scores.
+
+## SIMPLE Score on SimpEval 2022
+
+`simple_base` and `simple_large` use pinned Hugging Face model revisions and
+the [official package](https://github.com/michelepapucci/simple-score). The
+sidecars store `simple_score` (the native μ) and `diagnostics.sigma` (predictive
+uncertainty). Join these sidecars to FEATS OVERALL and the other baselines
+using `evaluation_id`. Compare each metric against the same human ratings.
+
+Use the same `data/simpeval_2022.csv` from the LENS checkout used by
+`score_sari_simpeval.py`. The experiment expects all 360 outputs.
+
+```bash
+python -m venv .venv-phase5-simple
+.venv-phase5-simple/bin/python -m pip install -r phase5_external_metrics/requirements-simple.txt
+.venv-phase5-simple/bin/python phase5_external_metrics/src/prepare_simpeval.py \
+  --csv /path/to/lens/data/simpeval_2022.csv \
+  --output phase5_external_metrics/inputs/simpeval_2022_en.jsonl
+
+for metric in simple_base simple_large; do
+  config=phase5_external_metrics/configs/experiments/simple_simpeval_2022_v1.json
+  .venv-phase5-simple/bin/python phase5_external_metrics/src/run_external_metrics.py \
+    --config "$config" --metric-alias "$metric" --resume
+  .venv-phase5-simple/bin/python phase5_external_metrics/src/validate_run.py \
+    --config "$config" --metric-alias "$metric"
+done
+```
+
+For the 32-pair smoke test, use the existing smoke input and
+`configs/experiments/simple_smoke_v1.json`.

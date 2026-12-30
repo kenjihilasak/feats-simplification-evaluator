@@ -1,0 +1,13 @@
+{
+  "schema": "feats-phase5-external-metrics-experiment-v1",
+  "experiment_id": "papers_en_v1",
+  "input_file": "phase8_evaluation/runs/papers_en_v1/inputs.jsonl",
+  "runs_root": "phase8_evaluation/runs",
+  "cache_root": "cache/huggingface",
+  "metrics": {
+    "simple_base": "phase5_external_metrics/configs/models/simple_base.json",
+    "simple_large": "phase5_external_metrics/configs/models/simple_large.json",
+    "lens_salsa": "phase5_external_metrics/configs/models/lens_salsa.json",
+    "referee": "phase5_external_metrics/configs/models/referee.json"
+  }
+}

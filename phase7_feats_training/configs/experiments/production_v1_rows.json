@@ -1,0 +1,234 @@
+{
+  "experiment_id": "production_v1",
+  "seed": 20261209,
+  "languages": {
+    "en": {
+      "positives": [
+        "/scratch/pjbd103/feats-simplification-evaluator/phase6a_positive_generation/runs/production_en_v1/positives/positives.jsonl"
+      ],
+      "marked_pool": "/scratch/pjbd103/feats-simplification-evaluator/phase6a_positive_generation/runs/originals_pool_v1/pool_v3/en.marked.jsonl",
+      "degradations": [
+        {
+          "name": "llm_graded",
+          "globs": [
+            "/scratch/pjbd103/feats-simplification-evaluator/phase6a_positive_generation/runs/production_en_v1/degradations/llm_graded_*/*.jsonl"
+          ]
+        },
+        {
+          "name": "rules",
+          "globs": [
+            "/scratch/pjbd103/feats-simplification-evaluator/phase6a_positive_generation/runs/production_en_v1/degradations/rules/*.jsonl"
+          ]
+        },
+        {
+          "name": "comp_synt",
+          "globs": [
+            "/scratch/pjbd103/feats-simplification-evaluator/phase6a_positive_generation/runs/production_en_v1/degradations/comp_synt/*.jsonl"
+          ]
+        }
+      ]
+    },
+    "es": {
+      "positives": [
+        "/scratch/pjbd103/feats-simplification-evaluator/phase6a_positive_generation/runs/production_ml_v1/positives/es.jsonl"
+      ],
+      "marked_pool": "/scratch/pjbd103/feats-simplification-evaluator/phase6a_positive_generation/runs/originals_pool_v1/pool_v3/es.marked.jsonl",
+      "degradations": [
+        {
+          "name": "llm_graded",
+          "globs": [
+            "/scratch/pjbd103/feats-simplification-evaluator/phase6a_positive_generation/runs/production_ml_v1/degradations/es/part_*/llm_graded/*.jsonl"
+          ]
+        },
+        {
+          "name": "rules",
+          "globs": [
+            "/scratch/pjbd103/feats-simplification-evaluator/phase6a_positive_generation/runs/production_ml_v1/degradations/es/rules/*.jsonl"
+          ]
+        },
+        {
+          "name": "comp_synt",
+          "globs": [
+            "/scratch/pjbd103/feats-simplification-evaluator/phase6a_positive_generation/runs/production_ml_v1/degradations/es/part_*/comp_synt/*.jsonl"
+          ]
+        }
+      ]
+    },
+    "it": {
+      "positives": [
+        "/scratch/pjbd103/feats-simplification-evaluator/phase6a_positive_generation/runs/production_ml_v1/positives/it.jsonl"
+      ],
+      "marked_pool": "/scratch/pjbd103/feats-simplification-evaluator/phase6a_positive_generation/runs/originals_pool_v1/pool_v3/it.marked.jsonl",
+      "degradations": [
+        {
+          "name": "llm_graded",
+          "globs": [
+            "/scratch/pjbd103/feats-simplification-evaluator/phase6a_positive_generation/runs/production_ml_v1/degradations/it/part_*/llm_graded/*.jsonl"
+          ]
+        },
+        {
+          "name": "rules",
+          "globs": [
+            "/scratch/pjbd103/feats-simplification-evaluator/phase6a_positive_generation/runs/production_ml_v1/degradations/it/rules/*.jsonl"
+          ]
+        },
+        {
+          "name": "comp_synt",
+          "globs": [
+            "/scratch/pjbd103/feats-simplification-evaluator/phase6a_positive_generation/runs/production_ml_v1/degradations/it/part_*/comp_synt/*.jsonl"
+          ]
+        }
+      ]
+    },
+    "fr": {
+      "positives": [
+        "/scratch/pjbd103/feats-simplification-evaluator/phase6a_positive_generation/runs/production_ml_v1/positives/fr.jsonl"
+      ],
+      "marked_pool": "/scratch/pjbd103/feats-simplification-evaluator/phase6a_positive_generation/runs/originals_pool_v1/pool_v3/fr.marked.jsonl",
+      "degradations": [
+        {
+          "name": "llm_graded",
+          "globs": [
+            "/scratch/pjbd103/feats-simplification-evaluator/phase6a_positive_generation/runs/production_ml_v1/degradations/fr/part_*/llm_graded/*.jsonl"
+          ]
+        },
+        {
+          "name": "rules",
+          "globs": [
+            "/scratch/pjbd103/feats-simplification-evaluator/phase6a_positive_generation/runs/production_ml_v1/degradations/fr/rules/*.jsonl"
+          ]
+        },
+        {
+          "name": "comp_synt",
+          "globs": [
+            "/scratch/pjbd103/feats-simplification-evaluator/phase6a_positive_generation/runs/production_ml_v1/degradations/fr/part_*/comp_synt/*.jsonl"
+          ]
+        }
+      ]
+    },
+    "ca": {
+      "positives": [
+        "/scratch/pjbd103/feats-simplification-evaluator/phase6a_positive_generation/runs/production_ml_v1/positives/ca.jsonl"
+      ],
+      "marked_pool": "/scratch/pjbd103/feats-simplification-evaluator/phase6a_positive_generation/runs/originals_pool_v1/pool_v3/ca.marked.jsonl",
+      "degradations": [
+        {
+          "name": "llm_graded",
+          "globs": [
+            "/scratch/pjbd103/feats-simplification-evaluator/phase6a_positive_generation/runs/production_ml_v1/degradations/ca/part_*/llm_graded/*.jsonl"
+          ]
+        },
+        {
+          "name": "rules",
+          "globs": [
+            "/scratch/pjbd103/feats-simplification-evaluator/phase6a_positive_generation/runs/production_ml_v1/degradations/ca/rules/*.jsonl"
+          ]
+        },
+        {
+          "name": "comp_synt",
+          "globs": [
+            "/scratch/pjbd103/feats-simplification-evaluator/phase6a_positive_generation/runs/production_ml_v1/degradations/ca/part_*/comp_synt/*.jsonl"
+          ]
+        }
+      ]
+    },
+    "ru": {
+      "positives": [
+        "/scratch/pjbd103/feats-simplification-evaluator/phase6a_positive_generation/runs/production_ru_v1/positives/ru.jsonl"
+      ],
+      "marked_pool": "/scratch/pjbd103/feats-simplification-evaluator/phase6a_positive_generation/runs/originals_pool_v1/pool_v3/ru.marked.jsonl",
+      "degradations": [
+        {
+          "name": "llm_graded",
+          "globs": [
+            "/scratch/pjbd103/feats-simplification-evaluator/phase6a_positive_generation/runs/production_ru_v1/degradations/ru/part_*/llm_graded/*.jsonl"
+          ]
+        },
+        {
+          "name": "rules",
+          "globs": [
+            "/scratch/pjbd103/feats-simplification-evaluator/phase6a_positive_generation/runs/production_ru_v1/degradations/ru/rules/*.jsonl"
+          ]
+        },
+        {
+          "name": "comp_synt",
+          "globs": [
+            "/scratch/pjbd103/feats-simplification-evaluator/phase6a_positive_generation/runs/production_ru_v1/degradations/ru/part_*/comp_synt/*.jsonl"
+          ]
+        }
+      ]
+    },
+    "ar": {
+      "positives": [
+        "/scratch/pjbd103/feats-simplification-evaluator/phase6a_positive_generation/runs/production_arzh_v1/positives/ar.jsonl"
+      ],
+      "marked_pool": "/scratch/pjbd103/feats-simplification-evaluator/phase6a_positive_generation/runs/originals_pool_v1/pool_v3/ar.marked.jsonl",
+      "degradations": [
+        {
+          "name": "llm_graded",
+          "globs": [
+            "/scratch/pjbd103/feats-simplification-evaluator/phase6a_positive_generation/runs/production_arzh_v1/degradations/ar/part_*/llm_graded/*.jsonl"
+          ]
+        },
+        {
+          "name": "rules",
+          "globs": [
+            "/scratch/pjbd103/feats-simplification-evaluator/phase6a_positive_generation/runs/production_arzh_v1/degradations/ar/rules/*.jsonl",
+            "/scratch/pjbd103/feats-simplification-evaluator/phase6a_positive_generation/runs/production_arzh_v1/degradations/ar/part_*/rules/*.jsonl"
+          ]
+        },
+        {
+          "name": "comp_synt",
+          "globs": [
+            "/scratch/pjbd103/feats-simplification-evaluator/phase6a_positive_generation/runs/production_arzh_v1/degradations/ar/part_*/comp_synt/*.jsonl"
+          ]
+        }
+      ]
+    },
+    "zh": {
+      "positives": [
+        "/scratch/pjbd103/feats-simplification-evaluator/phase6a_positive_generation/runs/production_arzh_v1/positives/zh.jsonl"
+      ],
+      "marked_pool": "/scratch/pjbd103/feats-simplification-evaluator/phase6a_positive_generation/runs/originals_pool_v1/pool_v3/zh.marked.jsonl",
+      "degradations": [
+        {
+          "name": "llm_graded",
+          "globs": [
+            "/scratch/pjbd103/feats-simplification-evaluator/phase6a_positive_generation/runs/production_arzh_v1/degradations/zh/part_*/llm_graded/*.jsonl"
+          ]
+        },
+        {
+          "name": "rules",
+          "globs": [
+            "/scratch/pjbd103/feats-simplification-evaluator/phase6a_positive_generation/runs/production_arzh_v1/degradations/zh/rules/*.jsonl"
+          ]
+        },
+        {
+          "name": "comp_synt",
+          "globs": [
+            "/scratch/pjbd103/feats-simplification-evaluator/phase6a_positive_generation/runs/production_arzh_v1/degradations/zh/part_*/comp_synt/*.jsonl"
+          ]
+        }
+      ]
+    }
+  },
+  "level_scores": {
+    "clean": 1.0,
+    "neutral": 1.0,
+    "also_trim": 1.0,
+    "neutral_trim": 1.0,
+    "direct_control": 1.0,
+    "mild": 0.6,
+    "mild_loss": 0.6,
+    "minor": 0.6,
+    "major": 0.3,
+    "major_loss": 0.3,
+    "severe": 0.0,
+    "contradiction": 0.0,
+    "indirect": 0.0
+  },
+  "neutral_similarity": 0.9,
+  "near_duplicate_threshold": 0.8,
+  "max_train_rows_per_language_axis": null,
+  "evaluation_originals": "/scratch/pjbd103/feats-simplification-evaluator/phase6_degraded_corpus/runs/evaluation_originals_v3/reserved_original_texts.txt"
+}

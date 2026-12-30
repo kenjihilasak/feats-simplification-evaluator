@@ -1,0 +1,179 @@
+{
+  "nodes": [
+    {
+      "id": "group-pipeline",
+      "type": "group",
+      "label": "01 · Flujo de evaluación",
+      "color": "5",
+      "x": 0,
+      "y": 0,
+      "width": 500,
+      "height": 620
+    },
+    {
+      "id": "group-inputs",
+      "type": "group",
+      "label": "02 · Datasets",
+      "color": "4",
+      "x": 625,
+      "y": 0,
+      "width": 500,
+      "height": 620
+    },
+    {
+      "id": "group-models",
+      "type": "group",
+      "label": "03 · Modelos y baselines",
+      "color": "6",
+      "x": 1250,
+      "y": 0,
+      "width": 500,
+      "height": 620
+    },
+    {
+      "id": "group-results",
+      "type": "group",
+      "label": "04 · Resultados",
+      "color": "3",
+      "x": 1875,
+      "y": 0,
+      "width": 500,
+      "height": 620
+    },
+    {
+      "id": "group-versions",
+      "type": "group",
+      "label": "05 · Versiones y próximos experimentos",
+      "color": "2",
+      "x": 2500,
+      "y": 0,
+      "width": 500,
+      "height": 620
+    },
+    {
+      "id": "summary-pipeline",
+      "type": "text",
+      "text": "Prepara los pares, ejecuta los scorers y compara sus notas con los juicios humanos.",
+      "color": "5",
+      "x": 40,
+      "y": 45,
+      "width": 420,
+      "height": 170
+    },
+    {
+      "id": "summary-inputs",
+      "type": "text",
+      "text": "**Evaluación completada**\nSimpEval 2022 · 360 candidatos, 60 originales.\n\n**Corrida papers_en_v1**\nSimplicity-DA 434 · Human-Likert 252 · Structural Simplicity 1.275 · Med-EASi 1.892 pares.",
+      "color": "4",
+      "x": 665,
+      "y": 45,
+      "width": 420,
+      "height": 170
+    },
+    {
+      "id": "summary-models",
+      "type": "text",
+      "text": "**FEATS Gemma 5K + humano** frente a SIMPLE-base, SIMPLE-large, LENS-SALSA y REFeREE.",
+      "color": "6",
+      "x": 1290,
+      "y": 45,
+      "width": 420,
+      "height": 170
+    },
+    {
+      "id": "summary-results",
+      "type": "text",
+      "text": "**SimpEval 2022, Kendall τ-b**\n\nFEATS **0,354** · SIMPLE-large **0,314**\n\nInforme Phase 8 **[Pending]**.",
+      "color": "3",
+      "x": 1915,
+      "y": 45,
+      "width": 420,
+      "height": 170
+    },
+    {
+      "id": "summary-versions",
+      "type": "text",
+      "text": "Checkpoint Gemma 5K congelado. Próximos pasos del plan: entrenamiento conjunto, rankings humanos e iDEM.",
+      "color": "2",
+      "x": 2540,
+      "y": 45,
+      "width": 420,
+      "height": 170
+    },
+    {
+      "id": "note-pipeline",
+      "type": "file",
+      "file": "phase8_evaluation/docs/notes/01_evaluation_pipeline.md",
+      "x": 40,
+      "y": 295,
+      "width": 420,
+      "height": 280
+    },
+    {
+      "id": "note-inputs",
+      "type": "file",
+      "file": "phase8_evaluation/docs/notes/02_datasets.md",
+      "x": 665,
+      "y": 295,
+      "width": 420,
+      "height": 280
+    },
+    {
+      "id": "note-models",
+      "type": "file",
+      "file": "phase8_evaluation/docs/notes/03_models_and_baselines.md",
+      "x": 1290,
+      "y": 295,
+      "width": 420,
+      "height": 280
+    },
+    {
+      "id": "note-results",
+      "type": "file",
+      "file": "phase8_evaluation/docs/notes/04_results_tracker.md",
+      "x": 1915,
+      "y": 295,
+      "width": 420,
+      "height": 280
+    },
+    {
+      "id": "note-versions",
+      "type": "file",
+      "file": "phase8_evaluation/docs/notes/05_feats_versions_roadmap.md",
+      "x": 2540,
+      "y": 295,
+      "width": 420,
+      "height": 280
+    }
+  ],
+  "edges": [
+    {
+      "id": "flow-pipeline-inputs",
+      "fromNode": "summary-pipeline",
+      "fromSide": "right",
+      "toNode": "summary-inputs",
+      "toSide": "left"
+    },
+    {
+      "id": "flow-inputs-models",
+      "fromNode": "summary-inputs",
+      "fromSide": "right",
+      "toNode": "summary-models",
+      "toSide": "left"
+    },
+    {
+      "id": "flow-models-results",
+      "fromNode": "summary-models",
+      "fromSide": "right",
+      "toNode": "summary-results",
+      "toSide": "left"
+    },
+    {
+      "id": "flow-results-versions",
+      "fromNode": "summary-results",
+      "fromSide": "right",
+      "toNode": "summary-versions",
+      "toSide": "left"
+    }
+  ]
+}

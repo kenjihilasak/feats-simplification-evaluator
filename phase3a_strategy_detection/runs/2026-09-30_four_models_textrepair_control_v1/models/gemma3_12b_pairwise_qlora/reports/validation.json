@@ -1,0 +1,85 @@
+{
+  "schema": "feats-phase3-validation-v1",
+  "experiment_id": "2026-09-30_four_models_textrepair_control_v1",
+  "legacy_run_id": null,
+  "model_alias": "gemma3_12b_pairwise_qlora",
+  "shard": null,
+  "valid": true,
+  "expected_pairs": 1000,
+  "observed_pairs": 1000,
+  "files": [
+    {
+      "input_file": "ar/feats_consolidated.jsonl",
+      "output_file": "predictions/ar/feats_consolidated.jsonl",
+      "expected_pairs": 84,
+      "observed_pairs": 84
+    },
+    {
+      "input_file": "ca/feats_consolidated.jsonl",
+      "output_file": "predictions/ca/feats_consolidated.jsonl",
+      "expected_pairs": 84,
+      "observed_pairs": 84
+    },
+    {
+      "input_file": "de/feats_consolidated.jsonl",
+      "output_file": "predictions/de/feats_consolidated.jsonl",
+      "expected_pairs": 84,
+      "observed_pairs": 84
+    },
+    {
+      "input_file": "en/feats_consolidated.jsonl",
+      "output_file": "predictions/en/feats_consolidated.jsonl",
+      "expected_pairs": 84,
+      "observed_pairs": 84
+    },
+    {
+      "input_file": "es/feats_consolidated.jsonl",
+      "output_file": "predictions/es/feats_consolidated.jsonl",
+      "expected_pairs": 83,
+      "observed_pairs": 83
+    },
+    {
+      "input_file": "fr/feats_consolidated.jsonl",
+      "output_file": "predictions/fr/feats_consolidated.jsonl",
+      "expected_pairs": 83,
+      "observed_pairs": 83
+    },
+    {
+      "input_file": "it/feats_consolidated.jsonl",
+      "output_file": "predictions/it/feats_consolidated.jsonl",
+      "expected_pairs": 83,
+      "observed_pairs": 83
+    },
+    {
+      "input_file": "ja/feats_consolidated.jsonl",
+      "output_file": "predictions/ja/feats_consolidated.jsonl",
+      "expected_pairs": 83,
+      "observed_pairs": 83
+    },
+    {
+      "input_file": "pt-BR/feats_consolidated.jsonl",
+      "output_file": "predictions/pt-BR/feats_consolidated.jsonl",
+      "expected_pairs": 83,
+      "observed_pairs": 83
+    },
+    {
+      "input_file": "ru/feats_consolidated.jsonl",
+      "output_file": "predictions/ru/feats_consolidated.jsonl",
+      "expected_pairs": 83,
+      "observed_pairs": 83
+    },
+    {
+      "input_file": "sl/feats_consolidated.jsonl",
+      "output_file": "predictions/sl/feats_consolidated.jsonl",
+      "expected_pairs": 83,
+      "observed_pairs": 83
+    },
+    {
+      "input_file": "ur/feats_consolidated.jsonl",
+      "output_file": "predictions/ur/feats_consolidated.jsonl",
+      "expected_pairs": 83,
+      "observed_pairs": 83
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,96 @@
+{
+  "schema": "feats-phase3-shard-consolidation-v1",
+  "experiment_id": "2026-09-30_four_models_textrepair_control_v1",
+  "model_alias": "qwen2p5_7b_pairwise_qlora",
+  "num_shards": 8,
+  "processed_pairs": 1000,
+  "binary_decisions": 6000,
+  "completed_at": "2026-09-30T19:44:18.839138+00:00",
+  "input_manifest_sha256": "10e098b0d9ab04863e93fd4c49a276824d5e442a0c17f1bf8acbf681c86e7774",
+  "shard_pairs": [
+    132,
+    132,
+    132,
+    124,
+    120,
+    120,
+    120,
+    120
+  ],
+  "outputs": [
+    {
+      "input_file": "ar/feats_consolidated.jsonl",
+      "output_file": "predictions/ar/feats_consolidated.jsonl",
+      "pairs": 84,
+      "output_sha256": "428977654add986662c19d826178811e77d59a545ddb8fb7179c83dbf4755293"
+    },
+    {
+      "input_file": "ca/feats_consolidated.jsonl",
+      "output_file": "predictions/ca/feats_consolidated.jsonl",
+      "pairs": 84,
+      "output_sha256": "f6ec82ffa4aa68a4556990e2a89437b2c20176233c9c6b6a277bdf150d58897d"
+    },
+    {
+      "input_file": "de/feats_consolidated.jsonl",
+      "output_file": "predictions/de/feats_consolidated.jsonl",
+      "pairs": 84,
+      "output_sha256": "5b591390dfeb800f2463a40c87033dea9c55d867bb50ce11813513fb39f3b6ee"
+    },
+    {
+      "input_file": "en/feats_consolidated.jsonl",
+      "output_file": "predictions/en/feats_consolidated.jsonl",
+      "pairs": 84,
+      "output_sha256": "b814a23ff82963b32ab000be1ccd66e5ab081c44597f1d61ab7c829550e9cfc7"
+    },
+    {
+      "input_file": "es/feats_consolidated.jsonl",
+      "output_file": "predictions/es/feats_consolidated.jsonl",
+      "pairs": 83,
+      "output_sha256": "660c80b94037add374eeaa62a7008bf6ab9e6cdea1fdf726d101749e4f2b5ac7"
+    },
+    {
+      "input_file": "fr/feats_consolidated.jsonl",
+      "output_file": "predictions/fr/feats_consolidated.jsonl",
+      "pairs": 83,
+      "output_sha256": "62f2a77b3612d636dfdeb6b41bf75a49adc62a8f51e84c327bef23cfdf5c36aa"
+    },
+    {
+      "input_file": "it/feats_consolidated.jsonl",
+      "output_file": "predictions/it/feats_consolidated.jsonl",
+      "pairs": 83,
+      "output_sha256": "a09e1b21bb7245c3a6de3270d4a5bc49638e03f5260e02aeb3898ab19ea2539d"
+    },
+    {
+      "input_file": "ja/feats_consolidated.jsonl",
+      "output_file": "predictions/ja/feats_consolidated.jsonl",
+      "pairs": 83,
+      "output_sha256": "109c407934a9738641cafa9663891421523b20b6da149a49cec873542ec6093f"
+    },
+    {
+      "input_file": "pt-BR/feats_consolidated.jsonl",
+      "output_file": "predictions/pt-BR/feats_consolidated.jsonl",
+      "pairs": 83,
+      "output_sha256": "f3fb69612270a196859f5e4f35c42165b60155690a266ffbed60ad907a9de81a"
+    },
+    {
+      "input_file": "ru/feats_consolidated.jsonl",
+      "output_file": "predictions/ru/feats_consolidated.jsonl",
+      "pairs": 83,
+      "output_sha256": "6721cb7d0ae407a71cdf1620f72bdddd22d0831e45bb8613b77acd7833781c51"
+    },
+    {
+      "input_file": "sl/feats_consolidated.jsonl",
+      "output_file": "predictions/sl/feats_consolidated.jsonl",
+      "pairs": 83,
+      "output_sha256": "9511c4464a84d09a99598ab8d642bd7a9b52b8889aa69b53cf4ee783d87a7807"
+    },
+    {
+      "input_file": "ur/feats_consolidated.jsonl",
+      "output_file": "predictions/ur/feats_consolidated.jsonl",
+      "pairs": 83,
+      "output_sha256": "a9b195f6af8331c93d94b0b2ae45a7e66491870860b938004f5a67f2db983790"
+    }
+  ],
+  "inference_seconds": 505.4125260245055,
+  "inference_seconds_per_pair": 0.5054125260245055
+}

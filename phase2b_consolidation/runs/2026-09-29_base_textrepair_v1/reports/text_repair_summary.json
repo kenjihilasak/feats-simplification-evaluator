@@ -1,0 +1,180 @@
+{
+  "audit_counts": {
+    "other_r1": 272,
+    "r2": 50,
+    "recall": 200,
+    "wiki": 200
+  },
+  "files": 12,
+  "input_root": "phase2b_consolidation/data",
+  "output_root": "phase2b_consolidation/runs/2026-09-29_base_textrepair_v1/data",
+  "repair_version": "feats-text-repair-v1.1",
+  "schema": "feats-text-repair-summary-v1",
+  "seed": 20260930,
+  "statistics": {
+    "ar::Saaq al-Bambuu": {
+      "pairs": 231
+    },
+    "ar::__language__": {
+      "duplicates_created": 0
+    },
+    "ca::Wikipedia-Vikidia": {
+      "pairs": 390
+    },
+    "ca::__language__": {
+      "duplicates_created": 0
+    },
+    "ca::iDEM": {
+      "R1_glued_sentence": 1,
+      "pairs": 337,
+      "repaired_originals": 1
+    },
+    "de::GEOLinoTest": {
+      "pairs": 316
+    },
+    "de::TextComplexityDE": {
+      "R1_glued_sentence": 1,
+      "pairs": 213,
+      "repaired_simples": 1
+    },
+    "de::__language__": {
+      "duplicates_created": 0
+    },
+    "en::ASSET": {
+      "R1_glued_sentence": 11,
+      "pairs": 14192,
+      "repaired_simples": 11
+    },
+    "en::WikiAutoEN": {
+      "R1_glued_sentence": 71892,
+      "pairs": 332007,
+      "repaired_originals": 142,
+      "repaired_simples": 61875
+    },
+    "en::Wikipedia-Vikidia": {
+      "pairs": 2432
+    },
+    "en::__language__": {
+      "duplicates_created": 9,
+      "remaining_strict_recall_rows": 96
+    },
+    "es::Wikipedia-Vikidia": {
+      "R1_glued_sentence": 5,
+      "pairs": 6204,
+      "repaired_originals": 3,
+      "repaired_simples": 2
+    },
+    "es::__language__": {
+      "duplicates_created": 0
+    },
+    "es::iDEM": {
+      "pairs": 285
+    },
+    "fr::CLEAR": {
+      "pairs": 3333
+    },
+    "fr::WikiLargeFR": {
+      "R1_glued_sentence": 26,
+      "R2_ptb_bracket": 141055,
+      "pairs": 148924,
+      "repaired_originals": 35420,
+      "repaired_simples": 27661
+    },
+    "fr::Wikipedia-Vikidia": {
+      "R1_glued_sentence": 25,
+      "pairs": 93489,
+      "repaired_originals": 3,
+      "repaired_simples": 22
+    },
+    "fr::__language__": {
+      "duplicates_created": 56
+    },
+    "it::AdminIt": {
+      "pairs": 134
+    },
+    "it::PaCCSS-IT": {
+      "pairs": 55742
+    },
+    "it::SimpitikiWiki": {
+      "pairs": 25
+    },
+    "it::Teacher": {
+      "R1_glued_sentence": 19,
+      "pairs": 117,
+      "repaired_originals": 5,
+      "repaired_simples": 12
+    },
+    "it::Terence": {
+      "R1_glued_sentence": 39,
+      "pairs": 403,
+      "repaired_originals": 13,
+      "repaired_simples": 26
+    },
+    "it::Wikipedia-Vikidia": {
+      "R1_glued_sentence": 2,
+      "pairs": 8602,
+      "repaired_simples": 2
+    },
+    "it::__language__": {
+      "duplicates_created": 0
+    },
+    "it::iDEM": {
+      "pairs": 309
+    },
+    "ja::EasyJapanese": {
+      "pairs": 13779
+    },
+    "ja::EasyJapaneseExtended": {
+      "pairs": 21831
+    },
+    "ja::__language__": {
+      "duplicates_created": 0
+    },
+    "pt-BR::PorSimples": {
+      "R1_glued_sentence": 20,
+      "pairs": 1113,
+      "repaired_simples": 20
+    },
+    "pt-BR::__language__": {
+      "duplicates_created": 0
+    },
+    "ru::RSSE": {
+      "R1_glued_sentence": 53,
+      "pairs": 5788,
+      "repaired_originals": 36,
+      "repaired_simples": 17
+    },
+    "ru::RuAdaptEncy": {
+      "R1_glued_sentence": 56,
+      "pairs": 1498,
+      "repaired_simples": 53
+    },
+    "ru::RuAdaptFairytales": {
+      "R1_glued_sentence": 4,
+      "pairs": 171,
+      "repaired_simples": 4
+    },
+    "ru::RuWikiLarge": {
+      "R1_glued_sentence": 10,
+      "R2_ptb_bracket": 1255,
+      "pairs": 142599,
+      "repaired_originals": 272,
+      "repaired_simples": 227
+    },
+    "ru::__language__": {
+      "duplicates_created": 7
+    },
+    "sl::TSSlovene": {
+      "pairs": 407
+    },
+    "sl::__language__": {
+      "duplicates_created": 0
+    },
+    "ur::SimplifyUR": {
+      "pairs": 255
+    },
+    "ur::__language__": {
+      "duplicates_created": 0
+    }
+  }
+}

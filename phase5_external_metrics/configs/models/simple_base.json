@@ -1,0 +1,9 @@
+{
+  "schema": "feats-phase5-external-metric-model-v1",
+  "alias": "simple_base",
+  "backend": "simple_score",
+  "score_field": "simple_score",
+  "model_id": "mpapucci/simple-score-base",
+  "revision": "e5e18ce71483809cfd5173864ec8c5a5959a1860",
+  "batch_size": 16
+}

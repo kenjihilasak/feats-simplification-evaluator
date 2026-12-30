@@ -1,0 +1,472 @@
+{
+	"nodes": [
+		{
+			"id": "g0",
+			"type": "group",
+			"label": "Documentos base",
+			"x": -60,
+			"y": -1160,
+			"width": 1020,
+			"height": 640
+		},
+		{
+			"id": "g3",
+			"type": "group",
+			"label": "Estado",
+			"x": -1480,
+			"y": -60,
+			"width": 1400,
+			"height": 1280
+		},
+		{
+			"id": "g1",
+			"type": "group",
+			"label": "Pipeline de producción (8 etapas): teoría arriba, avance abajo",
+			"x": -60,
+			"y": -480,
+			"width": 5440,
+			"height": 1720
+		},
+		{
+			"id": "g2",
+			"type": "group",
+			"label": "Conocimiento (debajo de su etapa)",
+			"x": -60,
+			"y": 1220,
+			"width": 5440,
+			"height": 1620
+		},
+		{
+			"id": "01 Pool de originales",
+			"type": "file",
+			"file": "pipeline/01-original-pool.md",
+			"x": 0,
+			"y": 0,
+			"width": 520,
+			"height": 620,
+			"color": "4"
+		},
+		{
+			"id": "av-01",
+			"type": "file",
+			"file": "pipeline/avance/01-avance.md",
+			"x": 0,
+			"y": 660,
+			"width": 520,
+			"height": 520,
+			"color": "3"
+		},
+		{
+			"id": "01b Selección del lote",
+			"type": "file",
+			"file": "pipeline/01b-batch-selection.md",
+			"x": 600,
+			"y": 0,
+			"width": 520,
+			"height": 620,
+			"color": "4"
+		},
+		{
+			"id": "av-01b",
+			"type": "file",
+			"file": "pipeline/avance/01b-avance.md",
+			"x": 600,
+			"y": 660,
+			"width": 520,
+			"height": 520,
+			"color": "3"
+		},
+		{
+			"id": "02 Simplificaciones LLM",
+			"type": "file",
+			"file": "pipeline/02-llm-simplifications.md",
+			"x": 1200,
+			"y": 0,
+			"width": 520,
+			"height": 620,
+			"color": "4"
+		},
+		{
+			"id": "av-02",
+			"type": "file",
+			"file": "pipeline/avance/02-avance.md",
+			"x": 1200,
+			"y": 660,
+			"width": 520,
+			"height": 520,
+			"color": "3"
+		},
+		{
+			"id": "03 Filtro de calidad",
+			"type": "file",
+			"file": "pipeline/03-quality-filter.md",
+			"x": 1800,
+			"y": 0,
+			"width": 520,
+			"height": 620,
+			"color": "4"
+		},
+		{
+			"id": "av-03",
+			"type": "file",
+			"file": "pipeline/avance/03-avance.md",
+			"x": 1800,
+			"y": 660,
+			"width": 520,
+			"height": 520,
+			"color": "3"
+		},
+		{
+			"id": "04 Degradar por eje",
+			"type": "file",
+			"file": "pipeline/04-degrade-by-axis.md",
+			"x": 2400,
+			"y": 0,
+			"width": 520,
+			"height": 620,
+			"color": "4"
+		},
+		{
+			"id": "av-04",
+			"type": "file",
+			"file": "pipeline/avance/04-avance.md",
+			"x": 2400,
+			"y": 660,
+			"width": 520,
+			"height": 520,
+			"color": "3"
+		},
+		{
+			"id": "05 Filas de entrenamiento",
+			"type": "file",
+			"file": "pipeline/05-training-rows.md",
+			"x": 3000,
+			"y": 0,
+			"width": 520,
+			"height": 620,
+			"color": "4"
+		},
+		{
+			"id": "av-05",
+			"type": "file",
+			"file": "pipeline/avance/05-avance.md",
+			"x": 3000,
+			"y": 660,
+			"width": 520,
+			"height": 520,
+			"color": "3"
+		},
+		{
+			"id": "06 Entrenamiento sintético",
+			"type": "file",
+			"file": "pipeline/06-synthetic-training.md",
+			"x": 3600,
+			"y": 0,
+			"width": 520,
+			"height": 620,
+			"color": "4"
+		},
+		{
+			"id": "av-06",
+			"type": "file",
+			"file": "pipeline/avance/06-avance.md",
+			"x": 3600,
+			"y": 660,
+			"width": 520,
+			"height": 520,
+			"color": "3"
+		},
+		{
+			"id": "07 Ajuste con humanos",
+			"type": "file",
+			"file": "pipeline/07-human-tuning.md",
+			"x": 4200,
+			"y": 0,
+			"width": 520,
+			"height": 620,
+			"color": "4"
+		},
+		{
+			"id": "av-07",
+			"type": "file",
+			"file": "pipeline/avance/07-avance.md",
+			"x": 4200,
+			"y": 660,
+			"width": 520,
+			"height": 520,
+			"color": "3"
+		},
+		{
+			"id": "08 Evaluación general",
+			"type": "file",
+			"file": "pipeline/08-evaluation.md",
+			"x": 4800,
+			"y": 0,
+			"width": 520,
+			"height": 620,
+			"color": "4"
+		},
+		{
+			"id": "av-08",
+			"type": "file",
+			"file": "pipeline/avance/08-avance.md",
+			"x": 4800,
+			"y": 660,
+			"width": 520,
+			"height": 520,
+			"color": "3"
+		},
+		{
+			"id": "02a Pilot generadores",
+			"type": "file",
+			"file": "pipeline/02a-generator-pilot.md",
+			"x": 1200,
+			"y": -420,
+			"width": 520,
+			"height": 360,
+			"color": "4"
+		},
+		{
+			"id": "c:FKGL",
+			"type": "file",
+			"file": "concepts/fkgl-and-easy-originals.md",
+			"x": 80,
+			"y": 1300,
+			"width": 360,
+			"height": 260
+		},
+		{
+			"id": "c:Niveles y objetivos",
+			"type": "file",
+			"file": "concepts/levels-and-targets.md",
+			"x": 2480,
+			"y": 1300,
+			"width": 360,
+			"height": 260,
+			"color": "5"
+		},
+		{
+			"id": "c:Pares neutrales",
+			"type": "file",
+			"file": "concepts/neutral-pairs.md",
+			"x": 3080,
+			"y": 1300,
+			"width": 360,
+			"height": 260,
+			"color": "5"
+		},
+		{
+			"id": "c:Control de fuga",
+			"type": "file",
+			"file": "concepts/leakage-control.md",
+			"x": 3080,
+			"y": 1600,
+			"width": 360,
+			"height": 260,
+			"color": "5"
+		},
+		{
+			"id": "c:Una fila enseña un solo eje",
+			"type": "file",
+			"file": "concepts/one-row-teaches-one-axis.md",
+			"x": 3080,
+			"y": 1900,
+			"width": 360,
+			"height": 260,
+			"color": "5"
+		},
+		{
+			"id": "c:MSE y ranking",
+			"type": "file",
+			"file": "concepts/mse-and-ranking.md",
+			"x": 3680,
+			"y": 1300,
+			"width": 360,
+			"height": 260,
+			"color": "5"
+		},
+		{
+			"id": "c:QLoRA",
+			"type": "file",
+			"file": "concepts/qlora.md",
+			"x": 3680,
+			"y": 1600,
+			"width": 360,
+			"height": 260,
+			"color": "5"
+		},
+		{
+			"id": "c:Cabezas",
+			"type": "file",
+			"file": "concepts/heads.md",
+			"x": 3680,
+			"y": 1900,
+			"width": 360,
+			"height": 260,
+			"color": "5"
+		},
+		{
+			"id": "c:Hiperparámetros",
+			"type": "file",
+			"file": "concepts/hyperparameters.md",
+			"x": 3680,
+			"y": 2200,
+			"width": 520,
+			"height": 900
+		},
+		{
+			"id": "c:Fusión de ejes",
+			"type": "file",
+			"file": "concepts/axis-collapse.md",
+			"x": 4280,
+			"y": 1300,
+			"width": 360,
+			"height": 260,
+			"color": "5"
+		},
+		{
+			"id": "c:Kendall tau y bootstrap",
+			"type": "file",
+			"file": "concepts/kendall-tau-and-bootstrap.md",
+			"x": 4880,
+			"y": 1300,
+			"width": 360,
+			"height": 260,
+			"color": "5"
+		},
+		{
+			"id": "c:SALSA",
+			"type": "file",
+			"file": "concepts/salsa.md",
+			"x": 4880,
+			"y": 1600,
+			"width": 360,
+			"height": 260,
+			"color": "5"
+		},
+		{
+			"id": "c:Efecto neto y calidad",
+			"type": "file",
+			"file": "concepts/net-effect-and-quality.md",
+			"x": 4880,
+			"y": 1900,
+			"width": 360,
+			"height": 260,
+			"color": "5"
+		},
+		{
+			"id": "doc-ejes",
+			"type": "file",
+			"file": "feats-dimensions.md",
+			"x": 0,
+			"y": -1100,
+			"width": 900,
+			"height": 520,
+			"color": "2"
+		},
+		{
+			"id": "status",
+			"type": "file",
+			"file": "status/status.md",
+			"x": -760,
+			"y": 0,
+			"width": 640,
+			"height": 620,
+			"color": "1"
+		},
+		{
+			"id": "inv",
+			"type": "file",
+			"file": "status/data-inventory.md",
+			"x": -760,
+			"y": 660,
+			"width": 640,
+			"height": 520
+		},
+		{
+			"id": "contrib",
+			"type": "file",
+			"file": "pipeline/avance/contribuciones.md",
+			"x": -1440,
+			"y": 0,
+			"width": 640,
+			"height": 620
+		},
+		{
+			"id": "handoff",
+			"type": "file",
+			"file": "status/handoff-contribuciones.md",
+			"x": -1440,
+			"y": 660,
+			"width": 640,
+			"height": 520
+		}
+	],
+	"edges": [
+		{
+			"id": "s1",
+			"fromNode": "01 Pool de originales",
+			"fromSide": "right",
+			"toNode": "01b Selección del lote",
+			"toSide": "left"
+		},
+		{
+			"id": "s2",
+			"fromNode": "01b Selección del lote",
+			"fromSide": "right",
+			"toNode": "02 Simplificaciones LLM",
+			"toSide": "left"
+		},
+		{
+			"id": "s3",
+			"fromNode": "02 Simplificaciones LLM",
+			"fromSide": "right",
+			"toNode": "03 Filtro de calidad",
+			"toSide": "left"
+		},
+		{
+			"id": "s4",
+			"fromNode": "03 Filtro de calidad",
+			"fromSide": "right",
+			"toNode": "04 Degradar por eje",
+			"toSide": "left"
+		},
+		{
+			"id": "s5",
+			"fromNode": "04 Degradar por eje",
+			"fromSide": "right",
+			"toNode": "05 Filas de entrenamiento",
+			"toSide": "left"
+		},
+		{
+			"id": "s6",
+			"fromNode": "05 Filas de entrenamiento",
+			"fromSide": "right",
+			"toNode": "06 Entrenamiento sintético",
+			"toSide": "left"
+		},
+		{
+			"id": "s7",
+			"fromNode": "06 Entrenamiento sintético",
+			"fromSide": "right",
+			"toNode": "07 Ajuste con humanos",
+			"toSide": "left"
+		},
+		{
+			"id": "s8",
+			"fromNode": "07 Ajuste con humanos",
+			"fromSide": "right",
+			"toNode": "08 Evaluación general",
+			"toSide": "left"
+		},
+		{
+			"id": "s9",
+			"fromNode": "06 Entrenamiento sintético",
+			"fromSide": "top",
+			"toNode": "08 Evaluación general",
+			"toSide": "top",
+			"label": "modelo sintético (comparación)",
+			"color": "2"
+		}
+	]
+}

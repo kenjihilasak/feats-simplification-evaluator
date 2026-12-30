@@ -1,0 +1,85 @@
+{
+  "schema": "feats-phase3-validation-v1",
+  "experiment_id": "2026-09-30_four_models_textrepair_delta_v1",
+  "legacy_run_id": null,
+  "model_alias": "qwen2p5_7b_pairwise_qlora",
+  "shard": null,
+  "valid": true,
+  "expected_pairs": 105559,
+  "observed_pairs": 105559,
+  "files": [
+    {
+      "input_file": "ar/feats_consolidated.jsonl",
+      "output_file": "predictions/ar/feats_consolidated.jsonl",
+      "expected_pairs": 0,
+      "observed_pairs": 0
+    },
+    {
+      "input_file": "ca/feats_consolidated.jsonl",
+      "output_file": "predictions/ca/feats_consolidated.jsonl",
+      "expected_pairs": 1,
+      "observed_pairs": 1
+    },
+    {
+      "input_file": "de/feats_consolidated.jsonl",
+      "output_file": "predictions/de/feats_consolidated.jsonl",
+      "expected_pairs": 1,
+      "observed_pairs": 1
+    },
+    {
+      "input_file": "en/feats_consolidated.jsonl",
+      "output_file": "predictions/en/feats_consolidated.jsonl",
+      "expected_pairs": 61982,
+      "observed_pairs": 61982
+    },
+    {
+      "input_file": "es/feats_consolidated.jsonl",
+      "output_file": "predictions/es/feats_consolidated.jsonl",
+      "expected_pairs": 5,
+      "observed_pairs": 5
+    },
+    {
+      "input_file": "fr/feats_consolidated.jsonl",
+      "output_file": "predictions/fr/feats_consolidated.jsonl",
+      "expected_pairs": 42944,
+      "observed_pairs": 42944
+    },
+    {
+      "input_file": "it/feats_consolidated.jsonl",
+      "output_file": "predictions/it/feats_consolidated.jsonl",
+      "expected_pairs": 58,
+      "observed_pairs": 58
+    },
+    {
+      "input_file": "ja/feats_consolidated.jsonl",
+      "output_file": "predictions/ja/feats_consolidated.jsonl",
+      "expected_pairs": 0,
+      "observed_pairs": 0
+    },
+    {
+      "input_file": "pt-BR/feats_consolidated.jsonl",
+      "output_file": "predictions/pt-BR/feats_consolidated.jsonl",
+      "expected_pairs": 20,
+      "observed_pairs": 20
+    },
+    {
+      "input_file": "ru/feats_consolidated.jsonl",
+      "output_file": "predictions/ru/feats_consolidated.jsonl",
+      "expected_pairs": 548,
+      "observed_pairs": 548
+    },
+    {
+      "input_file": "sl/feats_consolidated.jsonl",
+      "output_file": "predictions/sl/feats_consolidated.jsonl",
+      "expected_pairs": 0,
+      "observed_pairs": 0
+    },
+    {
+      "input_file": "ur/feats_consolidated.jsonl",
+      "output_file": "predictions/ur/feats_consolidated.jsonl",
+      "expected_pairs": 0,
+      "observed_pairs": 0
+    }
+  ],
+  "errors": []
+}

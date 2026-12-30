@@ -1,0 +1,7 @@
+variant,confirming_model,confirmed_pairs,confirmed_pct_of_retained
+strict,multilingual_e5_large_bce,35486,21.2188617419486
+strict,qwen2p5_7b_pairwise_qlora,137623,82.29170403855584
+strict,xlmr_large_focal,46059,27.540989488035017
+inclusive,multilingual_e5_large_bce,229688,74.09290322580645
+inclusive,qwen2p5_7b_pairwise_qlora,255996,82.57935483870968
+inclusive,xlmr_large_focal,148995,48.06290322580645

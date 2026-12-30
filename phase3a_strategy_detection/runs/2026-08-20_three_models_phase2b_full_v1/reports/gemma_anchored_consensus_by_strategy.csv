@@ -1,0 +1,13 @@
+variant,strategy_code,strategy_label,input_pairs,gemma_single_pairs,retained_pairs,retained_pct_of_all,retained_pct_of_gemma_single
+strict,SYN,Synonymy,0,159800,90249,0.0,56.47622027534418
+strict,MOD,Modulation,0,9352,2225,0.0,23.79170230966638
+strict,COMP,Compression,0,23219,4494,0.0,19.35483870967742
+strict,EXPL,Explanation,0,80002,47322,0.0,59.15102122446939
+strict,SYNT,Syntactic Change,0,7872,2779,0.0,35.302337398373986
+strict,OMIT,Omission,0,63389,20169,0.0,31.817823281641925
+inclusive,SYN,Synonymy,0,159800,153183,0.0,95.85919899874844
+inclusive,MOD,Modulation,0,9352,6968,0.0,74.50812660393498
+inclusive,COMP,Compression,0,23219,18377,0.0,79.14638873336492
+inclusive,EXPL,Explanation,0,80002,76256,0.0,95.31761705957351
+inclusive,SYNT,Syntactic Change,0,7872,7102,0.0,90.21849593495935
+inclusive,OMIT,Omission,0,63389,48114,0.0,75.9027591537964

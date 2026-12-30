@@ -1,0 +1,13 @@
+scope,language,cleaned_observations,consolidated_pairs,redundant_observations_removed,redundant_pct,unique_originals,multiple_simplification_original_groups,partially_retained_pairs,cross_source_pair_groups,cross_corpus_pair_groups
+global,,134367,133800,567,0.421979,130685,1703,58,23,54
+language,ca,232,232,0,0.0,232,0,0,0,0
+language,de,124,107,17,13.709677,107,0,2,0,0
+language,en,73701,73586,115,0.156036,72348,531,9,23,23
+language,es,1930,1930,0,0.0,1930,0,0,0,0
+language,fr,31259,31042,217,0.6942,30792,237,6,0,0
+language,it,4236,4236,0,0.0,3240,364,1,0,0
+language,ja,3846,3812,34,0.884035,3669,119,7,0,31
+language,pt-BR,123,85,38,30.894309,85,0,10,0,0
+language,ru,18900,18754,146,0.772487,18267,451,23,0,0
+language,sl,14,14,0,0.0,14,0,0,0,0
+language,ur,2,2,0,0.0,1,1,0,0,0

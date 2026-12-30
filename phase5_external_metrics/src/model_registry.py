@@ -8,6 +8,7 @@ from typing import Any, Mapping
 
 
 BACKENDS = {
+    "simple_score": ("simple_backend", "SimpleBackend"),
     "lens_salsa": ("lens_backend", "LensSalsaBackend"),
     "referee": ("referee_backend", "RefereeBackend"),
 }

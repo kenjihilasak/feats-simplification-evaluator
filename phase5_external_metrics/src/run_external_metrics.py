@@ -41,8 +41,8 @@ def resolve(config_path: Path, metric_alias: str) -> dict[str, Any]:
     model = load_json(model_path)
     if model.get("schema") != MODEL_SCHEMA or model.get("alias") != metric_alias:
         raise ValueError(f"Metric alias/schema mismatch: {model_path}")
-    if model.get("score_field") not in {"lens_salsa_score", "referee_score"}:
-        raise ValueError("score_field must be lens_salsa_score or referee_score.")
+    if model.get("score_field") not in {"lens_salsa_score", "referee_score", "simple_score"}:
+        raise ValueError("Unsupported native score_field.")
     input_path = project_path(experiment["input_file"]).resolve()
     run_root = project_path(experiment["runs_root"]) / str(experiment["experiment_id"])
     return {
@@ -79,6 +79,8 @@ def output_record(
         "diagnostics": dict(prediction.diagnostics),
         "model": dict(provenance),
     }
+    if "evaluation_id" in source:
+        record["evaluation_id"] = source["evaluation_id"]
     if shard_index is not None:
         record["shard_index"] = shard_index
     return record

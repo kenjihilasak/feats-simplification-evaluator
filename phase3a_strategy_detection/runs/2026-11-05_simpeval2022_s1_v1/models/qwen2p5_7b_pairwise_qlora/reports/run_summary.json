@@ -1,0 +1,29 @@
+{
+  "experiment_id": "2026-11-05_simpeval2022_s1_v1",
+  "model_alias": "qwen2p5_7b_pairwise_qlora",
+  "legacy_run_id": null,
+  "shard": null,
+  "processed_pairs": 180,
+  "binary_decisions": 1080,
+  "elapsed_seconds": 118.51065277121961,
+  "prepare_seconds": 1.121781743131578,
+  "model_load_seconds": 20.015301906038076,
+  "inference_seconds": 95.2642413340509,
+  "hardware": {
+    "cpu": "x86_64",
+    "slurm_job_id": "9212696",
+    "cuda_available": true,
+    "cuda_device_count": 1,
+    "cuda_device_name": "NVIDIA L40S"
+  },
+  "inference_seconds_per_pair": 0.5292457851891716,
+  "outputs": [
+    {
+      "input_file": "en/feats_consolidated.jsonl",
+      "output_file": "predictions/en/feats_consolidated.jsonl",
+      "pairs": 180,
+      "seconds": 95.26230636425316,
+      "output_sha256": "ce4fa935c10ee5210234724185f91f0060a2d442a8e8bfee0cbbc2c2a38b9ecd"
+    }
+  ]
+}

@@ -1,0 +1,152 @@
+{
+  "schema": "feats-phase3-shard-consolidation-v1",
+  "experiment_id": "2026-09-30_four_models_textrepair_delta_v1",
+  "model_alias": "qwen2p5_7b_pairwise_qlora",
+  "num_shards": 64,
+  "processed_pairs": 105559,
+  "binary_decisions": 633354,
+  "completed_at": "2026-09-30T17:26:55.026943+00:00",
+  "input_manifest_sha256": "80d8d8fbbcf28435d9cfd43216128f958c0af22375c1874773ab68f6a8e3867c",
+  "shard_pairs": [
+    1654,
+    1652,
+    1652,
+    1652,
+    1652,
+    1651,
+    1651,
+    1651,
+    1651,
+    1651,
+    1651,
+    1651,
+    1651,
+    1651,
+    1651,
+    1651,
+    1651,
+    1651,
+    1651,
+    1651,
+    1650,
+    1650,
+    1650,
+    1650,
+    1650,
+    1650,
+    1650,
+    1650,
+    1650,
+    1650,
+    1649,
+    1649,
+    1649,
+    1649,
+    1649,
+    1649,
+    1648,
+    1648,
+    1648,
+    1648,
+    1648,
+    1648,
+    1648,
+    1648,
+    1648,
+    1648,
+    1648,
+    1648,
+    1648,
+    1648,
+    1648,
+    1648,
+    1648,
+    1648,
+    1648,
+    1648,
+    1648,
+    1648,
+    1647,
+    1647,
+    1647,
+    1647,
+    1647,
+    1647
+  ],
+  "outputs": [
+    {
+      "input_file": "ar/feats_consolidated.jsonl",
+      "output_file": "predictions/ar/feats_consolidated.jsonl",
+      "pairs": 0,
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "input_file": "ca/feats_consolidated.jsonl",
+      "output_file": "predictions/ca/feats_consolidated.jsonl",
+      "pairs": 1,
+      "output_sha256": "c0102e0707fa2154405bf33a63568b757ccd818da182f62ae859a586ee1b124e"
+    },
+    {
+      "input_file": "de/feats_consolidated.jsonl",
+      "output_file": "predictions/de/feats_consolidated.jsonl",
+      "pairs": 1,
+      "output_sha256": "d7ffe30da0ef02efaa50ddd8ab1feadd3fb2f11099a1725f61acb065a1f3d8be"
+    },
+    {
+      "input_file": "en/feats_consolidated.jsonl",
+      "output_file": "predictions/en/feats_consolidated.jsonl",
+      "pairs": 61982,
+      "output_sha256": "7d069aa2840dd7096c3d1a4991cd3f395c6dcc00ac5f56150f35e9f70e4705ce"
+    },
+    {
+      "input_file": "es/feats_consolidated.jsonl",
+      "output_file": "predictions/es/feats_consolidated.jsonl",
+      "pairs": 5,
+      "output_sha256": "fff76c5edf7c0a368cbb514b0b8fa03f06b2acb2d3ddf074ae57c9db4f11e17d"
+    },
+    {
+      "input_file": "fr/feats_consolidated.jsonl",
+      "output_file": "predictions/fr/feats_consolidated.jsonl",
+      "pairs": 42944,
+      "output_sha256": "a6a2df050cc5741390dbf74bebce0106d7ac8415436cb51dcae2247270336c1d"
+    },
+    {
+      "input_file": "it/feats_consolidated.jsonl",
+      "output_file": "predictions/it/feats_consolidated.jsonl",
+      "pairs": 58,
+      "output_sha256": "f7549d93c86c8b16c64e67146a9cc753eb659566b99df752fa5ac91602be6406"
+    },
+    {
+      "input_file": "ja/feats_consolidated.jsonl",
+      "output_file": "predictions/ja/feats_consolidated.jsonl",
+      "pairs": 0,
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "input_file": "pt-BR/feats_consolidated.jsonl",
+      "output_file": "predictions/pt-BR/feats_consolidated.jsonl",
+      "pairs": 20,
+      "output_sha256": "0f385f8fb7f04c6d03db1078350f39b406820f1ee29f5496b3e7f72ea6052211"
+    },
+    {
+      "input_file": "ru/feats_consolidated.jsonl",
+      "output_file": "predictions/ru/feats_consolidated.jsonl",
+      "pairs": 548,
+      "output_sha256": "5e9c00dc55f16613c31d4e4196136050f097537184e35d7db75078b82b373ea8"
+    },
+    {
+      "input_file": "sl/feats_consolidated.jsonl",
+      "output_file": "predictions/sl/feats_consolidated.jsonl",
+      "pairs": 0,
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "input_file": "ur/feats_consolidated.jsonl",
+      "output_file": "predictions/ur/feats_consolidated.jsonl",
+      "pairs": 0,
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "inference_seconds": 55043.3751389347,
+  "inference_seconds_per_pair": 0.5214465383239203
+}

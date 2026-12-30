@@ -1,0 +1,3 @@
+variant,input_pairs,gemma_single_pairs,retained_pairs,retained_pct_of_all,retained_pct_of_gemma_single
+strict,854486,343634,167238,19.571765950524643,48.66747760698883
+inclusive,854486,343634,310000,36.279119845146674,90.21226071925362

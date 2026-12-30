@@ -1,0 +1,224 @@
+{
+  "schema": "feats-phase3-sharded-run-v1",
+  "status": "complete",
+  "experiment_id": "2026-09-30_four_models_textrepair_control_v1",
+  "model_alias": "gemma3_12b_pairwise_qlora",
+  "shard": null,
+  "resume": true,
+  "input_schema": "feats-phase2b-consolidated",
+  "started_at": "2026-09-30T19:43:16.727372+00:00",
+  "requested_config": {
+    "schema": "feats-phase3-experiment-v2",
+    "experiment_id": "2026-09-30_four_models_textrepair_control_v1",
+    "input_schema": "feats-phase2b-consolidated",
+    "input_root": "phase3a_strategy_detection/inputs/2026-09-30_textrepair_control_v1",
+    "expected_pairs": 1000,
+    "runs_root": "phase3a_strategy_detection/runs",
+    "cache_root": "cache/huggingface",
+    "models": {
+      "xlmr_large_focal": "phase3a_strategy_detection/configs/models/xlmr_large_focal.json",
+      "multilingual_e5_large_bce": "phase3a_strategy_detection/configs/models/multilingual_e5_large_bce.json",
+      "qwen2p5_7b_pairwise_qlora": "phase3a_strategy_detection/configs/models/qwen2p5_7b_pairwise_qlora.json",
+      "gemma3_12b_pairwise_qlora": "phase3a_strategy_detection/configs/models/gemma3_12b_pairwise_qlora.json"
+    },
+    "selection": {
+      "files": [
+        "ar/feats_consolidated.jsonl",
+        "ca/feats_consolidated.jsonl",
+        "de/feats_consolidated.jsonl",
+        "en/feats_consolidated.jsonl",
+        "es/feats_consolidated.jsonl",
+        "fr/feats_consolidated.jsonl",
+        "it/feats_consolidated.jsonl",
+        "ja/feats_consolidated.jsonl",
+        "pt-BR/feats_consolidated.jsonl",
+        "ru/feats_consolidated.jsonl",
+        "sl/feats_consolidated.jsonl",
+        "ur/feats_consolidated.jsonl"
+      ],
+      "limit_per_file": null
+    }
+  },
+  "requested_config_sha256": "662c2127b0bf8b6e9f49597a1c842db3a60a81477d25298292adafb1e72dd918",
+  "model_config": {
+    "schema": "feats-phase3-model-v1",
+    "backend": "gemma_pairwise",
+    "alias": "gemma3_12b_pairwise_qlora",
+    "model_id": "hannah-khallaf/e2r-strategy-gemma-3-12b-pairwise-qlora",
+    "revision": "e1386adab6b1c07b350c917b7b3f96f9a499395f",
+    "base_model_id": "google/gemma-3-12b-it",
+    "base_revision": "96b6f1eccf38110c56df3a15bffe176da04bfd80",
+    "batch_size": 1,
+    "progress_every_pairs": 50,
+    "verbose_predictions": false,
+    "quantization": {
+      "load_in_4bit": true,
+      "quant_type": "nf4",
+      "compute_dtype": "bfloat16",
+      "double_quant": true
+    }
+  },
+  "model_config_sha256": "484cc3fd1d1b59829b5a36bcaff22bd90301deabbe4b379b62764c48af4b8741",
+  "input_manifest_sha256": "10e098b0d9ab04863e93fd4c49a276824d5e442a0c17f1bf8acbf681c86e7774",
+  "model": {
+    "backend": "gemma_pairwise",
+    "alias": "gemma3_12b_pairwise_qlora",
+    "model_id": "hannah-khallaf/e2r-strategy-gemma-3-12b-pairwise-qlora",
+    "revision": "e1386adab6b1c07b350c917b7b3f96f9a499395f",
+    "base_model_id": "google/gemma-3-12b-it",
+    "base_revision": "96b6f1eccf38110c56df3a15bffe176da04bfd80",
+    "architecture": "pairwise_causal_lm",
+    "decision_method": "boolean_next_token_probability",
+    "input_mode": "pair",
+    "training_max_length": 2048,
+    "batch_size": 1,
+    "label_order": [
+      "Synonymy",
+      "Modulation",
+      "Compression",
+      "Explanation",
+      "Syntactic Change",
+      "Omission"
+    ],
+    "label_codes": {
+      "Synonymy": "SYN",
+      "Modulation": "MOD",
+      "Compression": "COMP",
+      "Explanation": "EXPL",
+      "Syntactic Change": "SYNT",
+      "Omission": "OMIT"
+    },
+    "thresholds": {
+      "Synonymy": 0.54,
+      "Modulation": 0.87,
+      "Compression": 0.11,
+      "Explanation": 0.16,
+      "Syntactic Change": 0.32,
+      "Omission": 0.11
+    },
+    "taxonomy_fingerprint": "1d501c0e1437f32d0b498d39a831c9ecda4afa5b3a0e28cab0431bb1cb48e05d",
+    "taxonomy_cards_sha256": "6c246b4b0b1fd29dc682004819ce336959e5387da52634b999b0dd5a778dba4f",
+    "reference_files": {
+      "adapter_config.json": "e63cc766be757dbd9aae06d0ca5e9544f4a4f4ad1f941dd2c5f450465808c804",
+      "inference.py": "3155051ab60d919a61c7a0852bbb4ebbe31197b9314669e5ba9729ae8d656929",
+      "resolved_config.yaml": "3a729092c5d0958747164ea778d9fa9415083b51f267e1af28803489bf4c7023",
+      "runtime.json": "c253289dfb7652d97df024adf0ce912bc37846f7c00eaae85ca367c6c9ceb452",
+      "taxonomy_cards.json": "6c246b4b0b1fd29dc682004819ce336959e5387da52634b999b0dd5a778dba4f",
+      "thresholds.json": "21eedf51ed49be918f21986d38fba642d17b6c85c494492991ce399f97324cb0",
+      "tokenizer/chat_template.jinja": "7de1c58e208eda46e9c7f86397df37ec49883aeece39fb961e0a6b24088dd3c4",
+      "tokenizer/tokenizer.json": "daab2354f8a74e70d70b4d1f804939b68a8c9624dd06cb7858e52dd8970e9726",
+      "tokenizer/tokenizer_config.json": "3a194bc6c50615274af46113faa5967e2119b1093da5f305ed151af06d6a4402"
+    },
+    "quantization": {
+      "load_in_4bit": true,
+      "quant_type": "nf4",
+      "compute_dtype": "bfloat16",
+      "double_quant": true
+    },
+    "attn_implementation": "sdpa"
+  },
+  "environment": {
+    "python": "3.10.20",
+    "platform": "Linux-5.14.0-427.33.1.el9_4.x86_64-x86_64-with-glibc2.34",
+    "packages": {
+      "torch": "2.7.1+cu126",
+      "transformers": "5.7.0",
+      "peft": "0.19.1",
+      "bitsandbytes": "0.50.0",
+      "accelerate": "1.13.0",
+      "huggingface-hub": "1.13.0",
+      "PyYAML": "6.0.3",
+      "safetensors": "0.7.0"
+    }
+  },
+  "hardware": {
+    "mode": "slurm_array",
+    "shard_count": 8,
+    "devices": [
+      "NVIDIA L40S"
+    ]
+  },
+  "completed_at": "2026-09-30T19:47:30.145364+00:00",
+  "elapsed_seconds": 1288.5377345252782,
+  "processed_pairs": 1000,
+  "timings": {
+    "prepare_seconds": 47.387577433139086,
+    "model_load_seconds": 129.95644592307508,
+    "inference_seconds": 1104.4881775006652
+  },
+  "outputs": [
+    {
+      "input_file": "ar/feats_consolidated.jsonl",
+      "output_file": "predictions/ar/feats_consolidated.jsonl",
+      "pairs": 84,
+      "output_sha256": "801f16775cc424e14671517494633f46b2feff4f8a9a3e87fdb04990fb50b6c1"
+    },
+    {
+      "input_file": "ca/feats_consolidated.jsonl",
+      "output_file": "predictions/ca/feats_consolidated.jsonl",
+      "pairs": 84,
+      "output_sha256": "4636f4185d5b9b5d164c0ee332c4c1560d8ef0f8de59166c5a329dde48878c9f"
+    },
+    {
+      "input_file": "de/feats_consolidated.jsonl",
+      "output_file": "predictions/de/feats_consolidated.jsonl",
+      "pairs": 84,
+      "output_sha256": "2b6a0be5208e776fd8d45500d6868b7b0caf8ae1378b161f9c288cdd80584f81"
+    },
+    {
+      "input_file": "en/feats_consolidated.jsonl",
+      "output_file": "predictions/en/feats_consolidated.jsonl",
+      "pairs": 84,
+      "output_sha256": "4a354c85a857d4e57b6acbd7ca612065be58b3e43a56da47006ca2ae1852b704"
+    },
+    {
+      "input_file": "es/feats_consolidated.jsonl",
+      "output_file": "predictions/es/feats_consolidated.jsonl",
+      "pairs": 83,
+      "output_sha256": "a996cdeaba5dc90036f47212a6159580e92bc91c935805d4c2190af5638a320a"
+    },
+    {
+      "input_file": "fr/feats_consolidated.jsonl",
+      "output_file": "predictions/fr/feats_consolidated.jsonl",
+      "pairs": 83,
+      "output_sha256": "3e2603e2f4db40818774b8de80d684486b84710d824b94bb8dccd50c1012f330"
+    },
+    {
+      "input_file": "it/feats_consolidated.jsonl",
+      "output_file": "predictions/it/feats_consolidated.jsonl",
+      "pairs": 83,
+      "output_sha256": "a74e0750898497005695998134f91f029ee9fce738861aba4282ea28c9151a9d"
+    },
+    {
+      "input_file": "ja/feats_consolidated.jsonl",
+      "output_file": "predictions/ja/feats_consolidated.jsonl",
+      "pairs": 83,
+      "output_sha256": "26975343facbd47b39a2aabef2eb6331e99a17f3d4be7ca9cd310e487f0c8f77"
+    },
+    {
+      "input_file": "pt-BR/feats_consolidated.jsonl",
+      "output_file": "predictions/pt-BR/feats_consolidated.jsonl",
+      "pairs": 83,
+      "output_sha256": "f85cddfb276566523a61af60c5a8e9f6c56b6933559a7ad189d5319bed0021f0"
+    },
+    {
+      "input_file": "ru/feats_consolidated.jsonl",
+      "output_file": "predictions/ru/feats_consolidated.jsonl",
+      "pairs": 83,
+      "output_sha256": "6e8828e94dc670141c41dc19362b321f983f2a337530a2dadbaa8bd87f2376b7"
+    },
+    {
+      "input_file": "sl/feats_consolidated.jsonl",
+      "output_file": "predictions/sl/feats_consolidated.jsonl",
+      "pairs": 83,
+      "output_sha256": "bcc033009cd78db52dca0f62fe8791c92c2258cef9df14ad502605be634b55cc"
+    },
+    {
+      "input_file": "ur/feats_consolidated.jsonl",
+      "output_file": "predictions/ur/feats_consolidated.jsonl",
+      "pairs": 83,
+      "output_sha256": "2b307a27ce64ffbeeeca2c64fb085cac893bc3ba746b36b733c01bcce76f79a0"
+    }
+  ],
+  "shard_count": 8
+}
