@@ -1,0 +1,14 @@
+{
+  "key": "e5_a",
+  "model_id": "intfloat/multilingual-e5-large",
+  "revision": "3d7cfbdacd47fdda877c5cd8a79fbcc4f2a574f3",
+  "mode": "full",
+  "variant": "A",
+  "pooling": "mean",
+  "epochs": 3,
+  "patience": 2,
+  "backbone_learning_rate": 1.5e-05,
+  "head_learning_rate": 5e-05,
+  "groups_per_batch": 8,
+  "gradient_accumulation_steps": 4
+}

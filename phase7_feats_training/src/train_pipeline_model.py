@@ -197,7 +197,10 @@ def score_rows(parts, rows: list[dict], batch_size: int = 8) -> list[float]:
 
 
 def train(model_config: Path, data_dir: Path, output_dir: Path, cache_dir: Path,
-          seed: int, smoke_rows: int, max_length: int, eval_steps: int, dev_rows_per_axis: int = 0) -> None:
+          seed: int, smoke_rows: int, max_length: int, eval_steps: int, dev_rows_per_axis: int = 0,
+          keep_checkpoints: bool = False) -> None:
+    """keep_checkpoints: no patience stop; every evaluation also saves checkpoints/e<epoch>_s<step>, so the
+    checkpoint can be chosen later on a human dev set ("checkpoint" still holds the best synthetic-dev one)."""
     import torch
     import torch.nn.functional as F
     from transformers import AutoTokenizer
@@ -262,29 +265,36 @@ def train(model_config: Path, data_dir: Path, output_dir: Path, cache_dir: Path,
     ranking_margin, ranking_weight = 0.1, 1.0
     checkpoint = output_dir / "checkpoint"
     output_dir.mkdir(parents=True, exist_ok=True)
-    history, best, stale, seen, optimizer_steps = [], -2.0, 0, 0, 0
+    history, best, stale, seen, optimizer_steps, seen_groups = [], -2.0, 0, 0, 0, 0
     start_time = time.perf_counter(); torch.cuda.reset_peak_memory_stats()
+
+    def save(path: Path) -> None:
+        if path.exists():
+            shutil.rmtree(path)
+        path.mkdir(parents=True)
+        if cfg["mode"] == "qlora":
+            backbone.save_pretrained(path / "adapter")
+        else:
+            backbone.save_pretrained(path / "backbone")
+        torch.save(head.state_dict(), path / "head.pt")
+        tokenizer.save_pretrained(path / "tokenizer")
+        atomic_json(path / "model.json", {"model_config": cfg, "max_length": max_length})
 
     def evaluate(epoch: int, step: int) -> bool:
         nonlocal best, stale
         metrics = validation_metrics(dev_rows, predict(dev_rows))
-        record = {"epoch": epoch, "step": step, **metrics}
+        record = {"epoch": epoch, "step": step, "groups_seen": seen_groups, "optimizer_steps": optimizer_steps, **metrics}
         history.append(record)
+        if keep_checkpoints:
+            save(output_dir / "checkpoints" / f"e{epoch}_s{step}")
+            atomic_json(output_dir / "history.json", history)
+        backbone.train(); head.train()
         if metrics["kendall_tau"] > best:
             best, stale = metrics["kendall_tau"], 0
-            if checkpoint.exists():
-                shutil.rmtree(checkpoint)
-            checkpoint.mkdir(parents=True)
-            if cfg["mode"] == "qlora":
-                backbone.save_pretrained(checkpoint / "adapter")
-            else:
-                backbone.save_pretrained(checkpoint / "backbone")
-            torch.save(head.state_dict(), checkpoint / "head.pt")
-            tokenizer.save_pretrained(checkpoint / "tokenizer")
-            atomic_json(checkpoint / "model.json", {"model_config": cfg, "max_length": max_length})
+            save(checkpoint)
             return False
         stale += 1
-        return stale >= int(cfg["patience"])
+        return (not keep_checkpoints) and stale >= int(cfg["patience"])
 
     stop = False
     optimizer.zero_grad(set_to_none=True)
@@ -307,7 +317,7 @@ def train(model_config: Path, data_dir: Path, output_dir: Path, cache_dir: Path,
                     offset += len(members)
                 ranking = torch.stack(rank_terms).mean() if rank_terms else scores.sum() * 0
                 loss = (mse + ranking_weight * ranking) / accumulation
-            loss.backward(); seen += len(batch)
+            loss.backward(); seen += len(batch); seen_groups += len(group_rows(batch))
             if step % accumulation == 0:
                 torch.nn.utils.clip_grad_norm_([p for p in list(backbone.parameters()) + list(head.parameters()) if p.requires_grad], 1.0)
                 optimizer.step(); optimizer.zero_grad(set_to_none=True); optimizer_steps += 1
@@ -345,9 +355,11 @@ def main() -> None:
                         help="cap the in-training dev set per axis (whole groups); 0 = all")
     parser.add_argument("--max-length", type=int, default=256)
     parser.add_argument("--eval-steps", type=int, default=50)
+    parser.add_argument("--keep-checkpoints", action="store_true", help="no patience stop; save a checkpoint at every evaluation")
     args = parser.parse_args()
     train(args.model_config.resolve(), args.data_dir.resolve(), args.output_dir.resolve(), args.cache_dir.resolve(),
-          args.seed, args.smoke_rows, args.max_length, args.eval_steps, args.dev_rows_per_axis)
+          args.seed, args.smoke_rows, args.max_length, args.eval_steps, args.dev_rows_per_axis,
+          args.keep_checkpoints)
 
 
 if __name__ == "__main__":
